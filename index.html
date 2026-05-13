@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salumeria RAGNI — Portal de Capacitación</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#faf9f7;--surface:#fff;--surface2:#f4f2ee;
+  --border:rgba(0,0,0,.09);--border2:rgba(0,0,0,.16);
+  --text:#1a1a1a;--text2:#555;--text3:#999;
+  --accent:#c0392b;--accent2:#e74c3c;
+  --radius:10px;--radius2:14px;
+}
+body{font-family:'Georgia',serif;background:var(--bg);color:var(--text);min-height:100vh;}
+.app{max-width:1000px;margin:0 auto;padding:2rem 1.5rem;}
+header{margin-bottom:1.5rem;border-bottom:1px solid var(--border);padding-bottom:1.5rem;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;}
+header h1{font-size:23px;font-weight:normal;letter-spacing:-.5px;}
+header p{font-size:13px;color:var(--text2);margin-top:4px;font-family:sans-serif;}
+.logo-accent{color:var(--accent);}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.5rem;}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 10px;text-align:center;}
+.stat-card .num{font-size:26px;color:var(--accent);line-height:1;}
+.stat-card .lbl{font-size:11px;color:var(--text3);font-family:sans-serif;margin-top:4px;}
+.main-tabs{display:flex;gap:6px;margin-bottom:1.5rem;flex-wrap:wrap;}
+.tab{padding:8px 18px;border-radius:999px;border:1px solid var(--border2);font-size:13px;cursor:pointer;background:var(--surface);color:var(--text2);font-family:sans-serif;transition:all .15s;display:inline-flex;align-items:center;gap:6px;}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.tab:hover:not(.active){background:var(--surface2);}
+.tab.admin-tab{border-color:#f39c12;color:#f39c12;}
+.tab.admin-tab.active{background:#f39c12;color:#fff;border-color:#f39c12;}
+.cat-tabs{display:flex;gap:6px;margin-bottom:1.1rem;flex-wrap:wrap;}
+.cat-tab{padding:5px 13px;border-radius:999px;border:1px solid var(--border);font-size:12px;cursor:pointer;background:var(--surface);color:var(--text3);font-family:sans-serif;transition:all .15s;}
+.cat-tab.active{background:var(--text);color:#fff;border-color:var(--text);}
+.search-bar{margin-bottom:1rem;position:relative;}
+.search-bar i{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:16px;pointer-events:none;}
+.search-bar input{width:100%;padding:10px 14px 10px 38px;border:1px solid var(--border2);border-radius:var(--radius);font-size:14px;font-family:sans-serif;background:var(--surface);color:var(--text);outline:none;}
+.search-bar input:focus{border-color:var(--accent);}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;}
+.product-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius2);cursor:pointer;transition:box-shadow .2s,transform .15s,border-color .15s;overflow:hidden;display:flex;flex-direction:column;position:relative;}
+.product-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 20px rgba(192,57,43,.10);}
+.product-card.inactive{opacity:.45;filter:grayscale(.4);}
+.card-stripe{height:4px;width:100%;flex-shrink:0;}
+.stripe-Patas{background:#c0392b;}.stripe-Fiambres{background:#d35400;}.stripe-Quesos{background:#27ae60;}
+.stripe-Cervezas{background:#2980b9;}.stripe-Encurtidos{background:#8e44ad;}.stripe-Panes{background:#f39c12;}
+.stripe-Dulces{background:#e91e8c;}.stripe-Fondue{background:#00838f;}.stripe-Ventimiglia{background:#6a1b9a;}
+.stripe-Granja{background:#00897b;}.stripe-Navideños{background:#c0392b;}
+.card-body{padding:.9rem 1.1rem 1rem;flex:1;display:flex;flex-direction:column;}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:7px;gap:8px;}
+.cat-badge{font-size:10px;font-family:sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;white-space:nowrap;flex-shrink:0;}
+.cat-Patas{background:#fde8e6;color:#a32d1e;}.cat-Fiambres{background:#fef3e2;color:#7a4200;}
+.cat-Quesos{background:#e8f5e9;color:#2e7d32;}.cat-Cervezas{background:#e3f2fd;color:#1565c0;}
+.cat-Encurtidos{background:#ede7f6;color:#512da8;}.cat-Panes{background:#fff8e1;color:#f57f17;}
+.cat-Dulces{background:#fce4ec;color:#880e4f;}.cat-Fondue{background:#e0f7fa;color:#006064;}
+.cat-Ventimiglia{background:#f3e5f5;color:#6a1b9a;}.cat-Granja{background:#e0f2f1;color:#00695c;}
+.cat-Navideños{background:#fde8e6;color:#b71c1c;}
+.card-origin{font-size:11px;font-family:sans-serif;color:var(--text3);display:flex;align-items:center;gap:3px;white-space:nowrap;}
+.card-name{font-size:14px;color:var(--text);line-height:1.35;margin-bottom:4px;}
+.card-brand{font-size:12px;color:var(--text3);font-family:sans-serif;margin-bottom:8px;}
+.card-desc{font-size:12px;color:var(--text2);font-family:sans-serif;line-height:1.55;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.card-footer{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:9px;border-top:1px solid var(--border);}
+.card-cta{font-size:11px;font-family:sans-serif;color:var(--text3);display:flex;align-items:center;gap:3px;}
+.inactive-badge{position:absolute;top:12px;right:10px;background:#e74c3c;color:#fff;font-size:10px;font-family:sans-serif;font-weight:700;padding:2px 8px;border-radius:999px;}
+.back-btn{background:none;border:none;color:var(--text3);font-family:sans-serif;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;margin-bottom:1rem;padding:0;}
+.back-btn:hover{color:var(--accent);}
+.detail-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius2);overflow:hidden;}
+.detail-stripe{height:6px;}
+.detail-inner{padding:1.5rem;}
+.detail-panel h2{font-size:21px;font-weight:normal;margin-bottom:6px;}
+.detail-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:1.2rem;}
+.origin-badge{background:var(--surface2);color:var(--text2);font-size:12px;padding:3px 10px;border-radius:999px;font-family:sans-serif;display:inline-flex;align-items:center;gap:4px;}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.2rem;}
+.detail-section{margin-bottom:1.2rem;}
+.detail-section label{font-size:10px;font-family:sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);display:block;margin-bottom:6px;}
+.detail-section p{font-size:14px;color:var(--text);line-height:1.65;font-family:sans-serif;}
+.speech-box{background:#fdf6f4;border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;padding:1rem 1.2rem;}
+.speech-box p{font-size:14px;line-height:1.75;color:var(--text);font-style:italic;}
+.tags-row{display:flex;flex-wrap:wrap;gap:6px;}
+.tag{font-size:11px;font-family:sans-serif;padding:3px 10px;border-radius:999px;background:var(--surface2);color:var(--text2);border:1px solid var(--border);}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 20px;border:1px solid var(--border2);border-radius:var(--radius);background:var(--surface);color:var(--text);font-family:sans-serif;font-size:13px;cursor:pointer;}
+.btn:hover{background:var(--surface2);}
+.btn.danger{border-color:#e74c3c;color:#e74c3c;}
+.btn.danger:hover{background:#fdecea;}
+.btn.success{border-color:#27ae60;color:#27ae60;}
+.btn.success:hover{background:#eaf5e9;}
+/* QUIZ */
+.quiz-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius2);padding:1.5rem;}
+.quiz-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;}
+.quiz-counter{font-size:12px;color:var(--text3);font-family:sans-serif;}
+.quiz-score-badge{font-size:12px;font-family:sans-serif;background:#fde8e6;color:var(--accent);padding:3px 10px;border-radius:999px;font-weight:700;}
+.quiz-progress{height:5px;background:var(--surface2);border-radius:999px;margin-bottom:1.5rem;overflow:hidden;}
+.quiz-progress-bar{height:100%;background:var(--accent);border-radius:999px;transition:width .4s ease;}
+.quiz-cat-badge{display:inline-block;font-size:10px;font-family:sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;margin-bottom:10px;}
+.quiz-q{font-size:17px;color:var(--text);margin-bottom:1.3rem;line-height:1.5;}
+.quiz-options{display:grid;gap:9px;}
+.quiz-opt{padding:12px 16px;border:1px solid var(--border2);border-radius:var(--radius);cursor:pointer;font-size:14px;font-family:sans-serif;color:var(--text);background:var(--surface);text-align:left;transition:all .15s;display:flex;align-items:center;gap:10px;}
+.quiz-opt::before{content:'';width:18px;height:18px;border-radius:50%;border:1.5px solid var(--border2);flex-shrink:0;transition:all .15s;}
+.quiz-opt:hover:not(:disabled){background:var(--surface2);border-color:var(--accent);}
+.quiz-opt:hover:not(:disabled)::before{border-color:var(--accent);}
+.quiz-opt.correct{background:#e8f5e9;border-color:#2e7d32;color:#1b5e20;}
+.quiz-opt.correct::before{background:#2e7d32;border-color:#2e7d32;}
+.quiz-opt.wrong{background:#ffebee;border-color:#c62828;color:#b71c1c;}
+.quiz-opt.wrong::before{background:#c62828;border-color:#c62828;}
+.quiz-feedback{margin-top:14px;padding:12px 16px;border-radius:var(--radius);font-family:sans-serif;font-size:13px;line-height:1.6;}
+.quiz-feedback.ok{background:#e8f5e9;color:#1b5e20;}
+.quiz-feedback.fail{background:#ffebee;color:#b71c1c;}
+.score-display{text-align:center;padding:2rem 1rem;}
+.score-display .big-num{font-size:52px;color:var(--accent);line-height:1;}
+.score-display .score-sub{font-size:15px;font-family:sans-serif;color:var(--text2);margin-top:8px;margin-bottom:6px;}
+/* NAME PICKER */
+.name-picker{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius2);padding:2rem;text-align:center;}
+.name-picker h3{font-size:18px;font-weight:normal;margin-bottom:8px;}
+.name-picker p{font-size:13px;color:var(--text2);font-family:sans-serif;margin-bottom:1.5rem;}
+.name-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-bottom:1.5rem;}
+.name-btn{padding:10px;border:1.5px solid var(--border2);border-radius:var(--radius);font-size:14px;font-family:sans-serif;cursor:pointer;background:var(--surface);color:var(--text);transition:all .15s;}
+.name-btn:hover{border-color:var(--accent);color:var(--accent);background:#fdf6f4;}
+.name-btn.selected{border-color:var(--accent);background:var(--accent);color:#fff;}
+/* RANKING */
+.ranking-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius2);overflow:hidden;}
+.ranking-header{padding:1rem 1.25rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;font-family:sans-serif;font-size:14px;font-weight:600;}
+.ranking-table{width:100%;}
+.ranking-table th{font-size:11px;font-family:sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);padding:10px 16px;text-align:left;border-bottom:1px solid var(--border);}
+.ranking-table td{padding:12px 16px;font-family:sans-serif;font-size:14px;border-bottom:1px solid var(--border);}
+.ranking-table tr:last-child td{border-bottom:none;}
+.ranking-table tr:hover td{background:var(--surface2);}
+.rank-medal{font-size:18px;margin-right:4px;}
+.rank-bar-wrap{background:var(--surface2);border-radius:999px;height:8px;width:100px;overflow:hidden;display:inline-block;vertical-align:middle;margin-left:8px;}
+.rank-bar{height:100%;background:var(--accent);border-radius:999px;transition:width .4s;}
+/* ADMIN */
+.admin-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius2);padding:1.5rem;}
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;}
+.admin-item{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius);font-family:sans-serif;font-size:13px;gap:8px;}
+.admin-item.off{opacity:.5;}
+.toggle{position:relative;width:38px;height:20px;flex-shrink:0;}
+.toggle input{opacity:0;width:0;height:0;}
+.toggle-slider{position:absolute;inset:0;background:#ccc;border-radius:999px;cursor:pointer;transition:.3s;}
+.toggle-slider::before{content:'';position:absolute;height:14px;width:14px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.3s;}
+.toggle input:checked+.toggle-slider{background:var(--accent);}
+.toggle input:checked+.toggle-slider::before{transform:translateX(18px);}
+.chat-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius2);overflow:hidden;}
+.chat-top{padding:1rem 1.25rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;font-family:sans-serif;font-size:14px;font-weight:600;}
+.chat-msgs{height:380px;overflow-y:auto;padding:1rem 1.25rem;display:flex;flex-direction:column;gap:12px;}
+.cmsg{max-width:82%;}
+.cmsg.bot{align-self:flex-start;}
+.cmsg.user{align-self:flex-end;}
+.cmsg-label{font-size:11px;color:var(--text3);font-family:sans-serif;margin-bottom:3px;}
+.cmsg.user .cmsg-label{text-align:right;}
+.cmsg-bubble{padding:10px 14px;border-radius:14px;font-size:13px;font-family:sans-serif;line-height:1.6;}
+.cmsg.bot .cmsg-bubble{background:var(--surface2);color:var(--text);border-bottom-left-radius:4px;}
+.cmsg.user .cmsg-bubble{background:var(--accent);color:#fff;border-bottom-right-radius:4px;}
+.chat-pills{padding:10px 1.25rem;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--border);}
+.chat-pill{padding:4px 12px;border:1px solid var(--border2);border-radius:999px;font-size:11px;font-family:sans-serif;cursor:pointer;color:var(--text2);background:var(--surface);}
+.chat-pill:hover{background:var(--surface2);color:var(--accent);border-color:var(--accent);}
+.chat-input-row{padding:12px 1.25rem;border-top:1px solid var(--border);display:flex;gap:8px;}
+.chat-input-row input{flex:1;padding:9px 13px;border:1px solid var(--border2);border-radius:var(--radius);font-size:13px;font-family:sans-serif;background:var(--bg);color:var(--text);outline:none;}
+.chat-input-row input:focus{border-color:var(--accent);}
+.chat-input-row button{padding:9px 18px;border-radius:var(--radius);border:none;background:var(--accent);color:#fff;font-family:sans-serif;font-size:13px;cursor:pointer;}
+.chat-input-row button:hover{background:var(--accent2);}
+.typing span{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--text3);margin:0 2px;animation:bounce .9s infinite;}
+.typing span:nth-child(2){animation-delay:.2s;}
+.typing span:nth-child(3){animation-delay:.4s;}
+@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-6px);}}
+@media(max-width:600px){
+  .stats-row{grid-template-columns:repeat(2,1fr);}
+  .product-grid{grid-template-columns:1fr;}
+  .detail-grid{grid-template-columns:1fr;}
+  .name-grid{grid-template-columns:repeat(3,1fr);}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div>
+      <h1><span class="logo-accent">Salumeria RAGNI</span> — Portal de Capacitación</h1>
+      <p>Explorá el catálogo, aprendé los speeches y poné a prueba tu conocimiento.</p>
+    </div>
+  </header>
+  <div class="stats-row" id="statsRow"></div>
+  <div class="main-tabs">
+    <button class="tab active" onclick="switchView('catalogo',this)"><i class="ti ti-package"></i> Catálogo</button>
+    <button class="tab" onclick="switchView('quiz',this)"><i class="ti ti-brain"></i> Quiz</button>
+    <button class="tab" onclick="switchView('ranking',this)"><i class="ti ti-trophy"></i> Ranking</button>
+    <button class="tab" onclick="switchView('chat',this)"><i class="ti ti-message-circle"></i> Asistente IA</button>
+    <button class="tab admin-tab" onclick="switchView('admin',this)"><i class="ti ti-settings"></i> Admin</button>
+  </div>
+  <div id="viewCatalogo">
+    <div class="search-bar"><i class="ti ti-search"></i><input type="text" id="searchInput" placeholder="Buscar por nombre, marca, origen, características..." oninput="filterProducts()"/></div>
+    <div class="cat-tabs" id="catTabs">
+      <button class="cat-tab active" onclick="filterCat('all',this)">Todos</button>
+      <button class="cat-tab" onclick="filterCat('Patas y Sobres',this)">🥩 Patas & Sobres</button>
+      <button class="cat-tab" onclick="filterCat('Quesos',this)">🧀 Quesos</button>
+      <button class="cat-tab" onclick="filterCat('Fiambres',this)">🍖 Fiambres</button>
+      <button class="cat-tab" onclick="filterCat('Cervezas',this)">🍺 Cervezas</button>
+      <button class="cat-tab" onclick="filterCat('Encurtidos',this)">🫙 Encurtidos</button>
+      <button class="cat-tab" onclick="filterCat('Panes',this)">🥖 Panes</button>
+      <button class="cat-tab" onclick="filterCat('Dulces',this)">🍫 Dulces</button>
+      <button class="cat-tab" onclick="filterCat('Ventimiglia',this)">🏔️ Ventimiglia</button>
+      <button class="cat-tab" onclick="filterCat('Fondue',this)">🫕 Fondue</button>
+      <button class="cat-tab" onclick="filterCat('Granja',this)">🐄 Granja</button>
+      <button class="cat-tab" onclick="filterCat('Navideños',this)">🎄 Navideños</button>
+    </div>
+    <div id="productDetail" style="display:none;"></div>
+    <div class="product-grid" id="productGrid"></div>
+    <div class="empty-state" id="noResults" style="display:none;"><i class="ti ti-search-off" style="font-size:32px;display:block;margin-bottom:8px;"></i>No se encontraron productos.</div>
+  </div>
+  <div id="viewQuiz" style="display:none;"></div>
+  <div id="viewRanking" style="display:none;"></div>
+  <div id="viewChat" style="display:none;"></div>
+  <div id="viewAdmin" style="display:none;"></div>
+</div>
+
+<script>
+// ─── PRODUCTOS ────────────────────────────────────────────────────────────────
+const ALL_PRODUCTS = [
+  // PATAS Y SOBRES
+  {id:'p01',name:'Pata Jamón 5J Jabugo Bellota',brand:'CINCO JOTAS',cat:'Patas y Sobres',origin:'España',desc:'Raza 100% Ibérica, criada libremente en las dehesas de Jabugo, alimentada exclusivamente a bellotas. Uno de los 10 productos gourmet más apreciados del mundo. Peso aprox. 6-7 kg.',speech:'El Jamón Cinco Jotas es un exquisito manjar elaborado de las patas traseras del cerdo 100% Ibérico, criado libremente en las dehesas. Auténtico tesoro del patrimonio de España, traído exclusivamente por Salumeria RAGNI a la Argentina. En nuestra Salumeria te asesoramos cómo cortarlo, conservarlo y degustarlo.',tags:['100% Ibérica','Bellota','Jabugo','36+ meses'],maridaje:'Malbec reserva, pan con tomate, aceite de oliva virgen extra'},
+  {id:'p02',name:'Pata Jamón Joselito',brand:'JOSELITO',cat:'Patas y Sobres',origin:'España',desc:'Curado más de 36 meses. 8.36 kg. Pata fina, grasa untuosa, carne con infiltración de grasa veteada. Solo jamón y sal marina. 100% Ibérico y 100% bellota.',speech:'Considerado el Mejor del mundo! Una joya gastronómica aclamada por los paladares más exigentes. Una experiencia única y un regalo exclusivo.',tags:['100% Ibérica','Bellota','36+ meses','Solo sal marina'],maridaje:'Jerez fino, champagne brut nature, pan de masa madre'},
+  {id:'p03',name:'Pata Negra Ibérica',brand:'LA ALEGRIA',cat:'Patas y Sobres',origin:'España',desc:'Raza 50% Ibérica, cebo de campo. Jabugo, Huelva. 24 meses de curación. Peso aprox. 8 kg.',speech:'Traído exclusivamente de España por Salumeria RAGNI. Suave, Jugoso y Complejo. 24 meses de curación.',tags:['50% Ibérica','Cebo de campo','24 meses','Jabugo'],maridaje:'Cabernet Sauvignon, aceitunas, queso manchego'},
+  {id:'p04',name:'Pata Serrano con Jamonera y Cuchillo',brand:'RAGNI',cat:'Patas y Sobres',origin:'España',desc:'Cerdo de raza blanca (Duroc, Landrace, Large White). 18 meses. Incluye jamonera básica desarmada y cuchillo.',speech:'El Jamón más consumido en España. Ideal para agasajar a fanáticos del jamón con el kit para incursionar en el arte del corte a cuchillo.',tags:['Raza Blanca','18 meses','Con jamonera y cuchillo'],maridaje:'Vino blanco, pan rústico, aceite de oliva'},
+  {id:'p05',name:'Pata Serrano Español',brand:'RAGNI',cat:'Patas y Sobres',origin:'España',desc:'Cerdo de raza blanca. 18 meses de curación. Peso aprox. 7 kg. Sin jamonera.',speech:'El Jamón más consumido en España, elaborado a partir del cerdo de raza blanca con 18 meses de curación.',tags:['Raza Blanca','18 meses','Sin jamonera'],maridaje:'Pan con tomate, vino tinto joven'},
+  {id:'p06',name:'Pata Hispano Nacional',brand:'RAGNI',cat:'Patas y Sobres',origin:'Argentina',desc:'Jamón nacional con técnicas españolas. Sal y Tiempo. Peso aprox. 7 kg.',speech:'El Jamón Hispano es un producto nacional que respeta las técnicas españolas, obteniendo un sabor sabroso y una feta bien curada, delicada y suave.',tags:['Nacional','Técnica española'],maridaje:'Vino tinto, pan casero, tomates frescos'},
+  {id:'p07',name:'Pata Bayona 12 Meses',brand:'RAGNI',cat:'Patas y Sobres',origin:'Argentina',desc:'Jamón nacional de 12 meses en bodegas RAGNI. Peso aprox. 9 kg.',speech:'Ideal para reuniones o para regalar y comenzar a aprender el arte del corte del jamón. 12 meses estacionado en nuestras bodegas.',tags:['Nacional','12 meses'],maridaje:'Vino tinto de entrada, aceitunas, pan'},
+  {id:'p08',name:'Sobre Joselito Vintage 70g (7 años)',brand:'JOSELITO',cat:'Patas y Sobres',origin:'España',desc:'Más de 84 meses (7 años) de curación. Edición limitada. Sabor intenso, aromas complejos.',speech:'Una joya gastronómica con más de 7 años. Para los paladares más exigentes. Experiencia sensorial única.',tags:['100% Ibérica','7 años','Edición limitada','70g'],maridaje:'Champagne vintage, solo sin acompañamiento'},
+  {id:'p09',name:'Sobre Joselito Gran Reserva 70g',brand:'JOSELITO',cat:'Patas y Sobres',origin:'España',desc:'Curado más de 48 meses. 70g sin aditivos. Cortado a cuchillo.',speech:'Cortado a cuchillo para disfrutar del mejor jamón del mundo! Gran Reserva de 48 meses.',tags:['100% Ibérica','48+ meses','70g'],maridaje:'Cava brut, tostada fina'},
+  {id:'p10',name:'Sobre Joselito Paleta 70g (30 meses)',brand:'JOSELITO',cat:'Patas y Sobres',origin:'España',desc:'Patas delanteras del cerdo. Más de 30 meses de curación. Corte fino, textura jugosa.',speech:'Sabor directo e intenso. Ideal para una gran picada y tapas exquisitas.',tags:['100% Ibérica','Paleta','30 meses','70g'],maridaje:'Vino tinto joven, aceitunas, pan'},
+  {id:'p11',name:'Sobre Joselito Chorizo Ibérico 70g',brand:'JOSELITO',cat:'Patas y Sobres',origin:'España',desc:'Picado grueso. Magro de cerdo, sal marina, pimentón, ajo y azúcar. 6 meses de curación.',speech:'Una explosión de sabor ibérico con pimentón. El infaltable en un tapeo español.',tags:['100% Ibérica','Chorizo','6 meses','70g'],maridaje:'Cerveza rubia, pan, queso manchego'},
+  {id:'p12',name:'Sobre Joselito Caña de Lomo 70g',brand:'JOSELITO',cat:'Patas y Sobres',origin:'España',desc:'Rojo púrpura intenso a rosa pálido con infiltración de grasa. 6 meses de curación.',speech:'Un clásico español de perfil suave! 6 Meses de curación.',tags:['100% Ibérica','Lomo','6 meses','70g'],maridaje:'Vino blanco, queso brie, pan'},
+  {id:'p13',name:'Sobre Jamón 5J Jabugo 70g',brand:'CINCO JOTAS',cat:'Patas y Sobres',origin:'España',desc:'70g de jamón 100% ibérico de bellota cortado a cuchillo. 5 generaciones de tradición en Jabugo.',speech:'El jamón ibérico más famoso del mundo. 5 generaciones mantienen la tradición de sus oficios en la región de Jabugo.',tags:['100% Ibérica','Bellota','70g','Cortado a cuchillo'],maridaje:'Solo o con pan cristal sin sal'},
+  {id:'p14',name:'Sobre Jamón 5J Jabugo 40g',brand:'CINCO JOTAS',cat:'Patas y Sobres',origin:'España',desc:'40g de jamón 100% ibérico de bellota cortado a cuchillo.',speech:'El jamón ibérico más famoso del mundo en formato compacto. Ideal para regalar o para un aperitivo de lujo.',tags:['100% Ibérica','Bellota','40g'],maridaje:'Solo o con pan cristal sin sal'},
+  {id:'p15',name:'Jamonera Madera Laqueada con Cuchillo',brand:'RAGNI',cat:'Patas y Sobres',origin:'Argentina',desc:'Jamonera de madera laqueada maciza. Incluye cuchillo para cortar jamón en lonchas.',speech:'Soporte ideal para incursionar en el arte del corte a cuchillo.',tags:['Accesorio','Jamonera','Madera'],maridaje:'—'},
+  // FIAMBRES
+  {id:'f01',name:'Prosciutto Di Parma',brand:'Importado DOP',cat:'Fiambres',origin:'Italia',desc:'DOP exclusivo de Parma. Solo cerdos italianos. 12+ meses. Sin conservantes, solo sal. Sello corona dorada.',speech:'Color, Sabor y Aroma que invade y conquista. Dulce y delicado en boca, afrutado pero suave. El Jamón italiano más famoso.',tags:['DOP Parma','12+ meses','Solo sal'],maridaje:'Melón, higos, burrata, vino blanco seco'},
+  {id:'f02',name:'Prosciutto San Daniele',brand:'Importado DOP',cat:'Fiambres',origin:'Italia',desc:'DOP de San Daniele del Friuli. Cerdos del Centro/Norte de Italia. 15-18 meses.',speech:'Il Dolce italiano, Suave y Gustoso. El jamón crudo italiano más selecto.',tags:['DOP San Daniele','15-18 meses'],maridaje:'Rúcula, parmesano, aceite de oliva, pinot grigio'},
+  {id:'f03',name:'Jamón de York',brand:'Artesanal',cat:'Fiambres',origin:'Argentina',desc:'Sin conservantes ni aditivos. Cocido natural. El más suave de los jamones cocidos.',speech:'El más natural de nuestros jamones, gustoso y sabroso.',tags:['Sin conservantes','Cocido','Natural'],maridaje:'Sandwich, queso gruyere, mostaza'},
+  {id:'f04',name:'J. Crudo Dolcezza 12 Meses',brand:'Artesanal',cat:'Fiambres',origin:'Argentina',desc:'Jamón crudo nacional curado al hueso durante 12 meses. Al estilo de los grandes jamones italianos.',speech:'El Más suave de los jamones nacionales, al estilo de los grandes jamones italianos, con un retrogusto Dulzón.',tags:['Nacional','12 meses','Dulzón'],maridaje:'Vino blanco, queso fresco, pan'},
+  {id:'f05',name:'J. Crudo Italiano Negroni',brand:'NEGRONI',cat:'Fiambres',origin:'Italia',desc:'Cerdos de la comunidad Europea con tecnología italiana. Peso aprox. 6 kg. Sin DOP. Menos salado que los españoles.',speech:'Jamón Italiano de cerdos seleccionados de la comunidad Europea. Sabor delicado y Gustoso!',tags:['Italia','Sin DOP','Suave'],maridaje:'Vino blanco, pasta, queso parmesano'},
+  {id:'f06',name:'Jamón Casero a las Brasas',brand:'Artesanal',cat:'Fiambres',origin:'Argentina',desc:'Jamón natural sin conservantes ni aditivos, terminado de cocinar a las brasas.',speech:'La pata del jamón se termina de cocinar a las brasas, obteniendo un suave ahumado que lo hace aromático e irresistible.',tags:['Sin conservantes','Ahumado','Artesanal'],maridaje:'Pan rústico, mostaza, cerveza artesanal'},
+  {id:'f07',name:'Mortadella Italiana Levoni',brand:'LEVONI',cat:'Fiambres',origin:'Italia',desc:'Embutido de carne de cerdo finamente picada, originario de Bologna. Con pistachos.',speech:'La mortadella Original de Bologna, con un perfume que la hace irresistible en cada bocado. No tiene nada que ver con la mortadela nacional.',tags:['Bologna','Con pistachos','Importada'],maridaje:'Pan ciabatta, queso brie, vino blanco'},
+  {id:'f08',name:'Guanciale',brand:'Artesanal',cat:'Fiambres',origin:'Italia',desc:'Mejilla y cuello del cerdo. Sal, pimienta y especias. Maduración mínima 4 meses. Esencial para carbonara auténtica.',speech:'El guanciale, con su intensidad, es el match perfecto para la pasta. Imprescindible en la carbonara, amatriciana y grigia auténticas.',tags:['Mejilla de cerdo','4+ meses','Para carbonara'],maridaje:'Pasta, carbonara, amatriciana, pecorino romano'},
+  {id:'f09',name:'Nduja',brand:'Artesanal',cat:'Fiambres',origin:'Italia',desc:'Típica de Calabria, Spilinga. Textura cremosa, untable. Versión argentina picante suave.',speech:'A diferencia del chorizo, la Nduja no se corta en rodajas; se unta o se funde en preparaciones calientes. Ideal en crostini, pastas con tomate, pizza con burrata.',tags:['Calabresa','Untable','Se funde','Picante suave'],maridaje:'Crostini, pasta al tomate, pizza, miel, burrata'},
+  {id:'f10',name:'Salame Etiqueta Negra',brand:'GRION',cat:'Fiambres',origin:'Colonia Caroya',desc:'45% carne vacuna de cortes seleccionados, 33% cerdo magro, 17% tocino, 5% especias. Tripa natural. 20-30 días.',speech:'El Etiqueta Negra es la línea premium de Colonia Caroya. Cortes seleccionados, tripa natural vacuna, 20-30 días. Sabor intenso y equilibrado.',tags:['Premium','45% vacuna','Tripa natural','20-30 días'],maridaje:'Queso gruyere, Malbec, pan rústico'},
+  {id:'f11',name:'Salame Etiqueta Roja (Friulano)',brand:'GRION',cat:'Fiambres',origin:'Colonia Caroya',desc:'30% carne vacuna. Tripa fibrosa. 15-20 días. Versión más accesible del colonial.',speech:'El Etiqueta Roja mantiene el sabor del colonial con un perfil más simple y precio competitivo. Mismo orgullo de Colonia Caroya.',tags:['30% vacuna','Tripa fibrosa','15-20 días'],maridaje:'Queso pategrás, vino tinto, pan lactal'},
+  {id:'f12',name:'Jamon Cocido Italiano Ferrarini',brand:'FERRARINI',cat:'Fiambres',origin:'Italia',desc:'Prosciutto Cotto, Emilia Romagna. Hecho al vapor con mínima salmuera. Sin conservantes ni aditivos. Alta calidad.',speech:'Gusto bien Italiano, donde se aprecia intensamente el jamón. Ideal para comer con una rica ciabatta y tomar con un vino blanco.',tags:['Emilia Romagna','Al vapor','Sin conservantes'],maridaje:'Ciabatta, vino blanco, queso fontina'},
+  {id:'f13',name:'Chorizo Rioja Gran Vela',brand:'Artesanal',cat:'Fiambres',origin:'España',desc:'Picado intermedio con trozos de panceta y jamón. Pimentón picante y ajo. Cortar muy finito.',speech:'Ideal para picadas, para comidas calientes como pizza o pastas. Cuando lo calentás queda espectacular.',tags:['Pimentón picante','Cortar finito','Versátil'],maridaje:'Pizza, pasta, vino tinto'},
+  {id:'f14',name:'Chorizo Pamplona',brand:'Artesanal',cat:'Fiambres',origin:'España',desc:'El chorizo de los chicos en España. Muy dulce, picado fino. Ideal en rodajas, trozos o daditos.',speech:'En España se lo llama el chorizo de los chicos porque es muy dulce. Ideal para picadas, arriba de tarta, pizza, tortilla.',tags:['Dulce','Picado fino','Versátil'],maridaje:'Tortilla española, pizza, vino tinto'},
+  {id:'f15',name:'Chorizo Cular Ibérico',brand:'Artesanal',cat:'Fiambres',origin:'España',desc:'Tripa natural del cerdo (culo = intestino). Mix cerdo blanco y cerdo ibérico. Curado en frío. Sin acidez.',speech:'La tripa natural lo hace mucho más suave al comer. Al estar curado en frío no da nada de acidez. Ideal para picadas o para comerlo solo.',tags:['Tripa natural','Ibérico','Curado en frío'],maridaje:'Solo, con queso manchego, vino tinto'},
+  {id:'f16',name:'Chorizo Sarta',brand:'Artesanal',cat:'Fiambres',origin:'España',desc:'Formato herradura. Puro de cerdo, picado intermedio, con pimentón. El salame más consumido en España.',speech:'El salame más consumido en España, se utiliza para todo tipo de comida. Versión suave y versión Picante. Ideal para tortillas, para comerlo solo o para picadas.',tags:['Herradura','Pimentón','Versión suave y picante'],maridaje:'Tortilla española, picadas, cerveza'},
+  {id:'f17',name:'Fuet con Emplumado Natural',brand:'Artesanal',cat:'Fiambres',origin:'España',desc:'Embutido catalán curado. El emplumado natural le da un sabor intenso y sabroso.',speech:'El emplumado natural le da un sabor intenso y sabroso. Un clásico de la charcutería española.',tags:['Catalán','Emplumado natural','Curado'],maridaje:'Pan con tomate, queso manchego'},
+  {id:'f18',name:'Salame Pampayasta',brand:'Artesanal',cat:'Fiambres',origin:'Córdoba',desc:'Original de Mercedes. Receta de los nonos piamonteses. Puro de cerdo, curado en vino y pimienta. Emplumado natural.',speech:'Receta original de los nonos piamonteses. Puro de cerdo, curado en vino y pimienta. Emplumado natural. Producto de nuestro campo.',tags:['Piamontés','Emplumado natural','Curado en vino'],maridaje:'Vino tinto, queso curado'},
+  {id:'f19',name:'Panceta Ahumada',brand:'Artesanal',cat:'Fiambres',origin:'Argentina',desc:'Corte de cerdo (panza) salado, cocido y ahumado. Diferente al guanciale (mejilla). Versiones tesa y arrotolata.',speech:'La panceta es versátil y combina bien con patatas, pollo y ensaladas. Se diferencia del guanciale en que viene de la panza del cerdo.',tags:['Panza de cerdo','Ahumada','Cocida'],maridaje:'Papas, ensaladas, pasta, pizza'},
+  {id:'f20',name:'Paté al Champagne',brand:'Artesanal',cat:'Fiambres',origin:'Argentina',desc:'Elaborado con hígado de pollo y champagne. Paté casero artesanal.',speech:'Nuestra espectacular paté casero al champagne. Una delicia.',tags:['Artesanal','Hígado de pollo','Champagne'],maridaje:'Tostadas, queso crema, vino blanco'},
+  {id:'f21',name:'Vursht de Ternera Kosher',brand:'Artesanal',cat:'Fiambres',origin:'Argentina',desc:'Embutido tipo salchicha de origen ruso/judío. Carne de ternera, sal, ajo. Elaborado bajo normas Kashrut.',speech:'Producto con origen en la cocina rusa, muy apreciado en la comunidad judía por su sabor tradicional y su condición Kosher.',tags:['Kosher','Ternera','Sin lácteos'],maridaje:'Pan, mostaza'},
+  {id:'f22',name:'Leber Natural',brand:'Artesanal',cat:'Fiambres',origin:'Argentina',desc:'65% hígado de cerdo y 35% tocino. Clásica pasta de hígado alemana (Leberwurst). En tripa natural.',speech:'La clásica pasta de hígado alemana, untuosa y sabrosa. Para untar en tostadas o como aperitivo.',tags:['Hígado de cerdo','Artesanal','Para untar'],maridaje:'Tostadas, pepinillos, cerveza'},
+  {id:'f23',name:'Leber Ahumado',brand:'Artesanal',cat:'Fiambres',origin:'Argentina',desc:'65% hígado de cerdo y 35% tocino, levemente ahumado.',speech:'Versión ahumada del leber. El ahumado suave le da un perfil de sabor más complejo.',tags:['Hígado de cerdo','Ahumado'],maridaje:'Tostadas, pepinillos, cerveza oscura'},
+  {id:'f24',name:'Leber Trufado',brand:'Artesanal',cat:'Fiambres',origin:'Argentina',desc:'65% hígado de cerdo y 35% tocino con finos hongos secos.',speech:'Versión premium del leber con el agregado de hongos secos. Sabor más complejo y aromático.',tags:['Hígado de cerdo','Hongos secos','Premium'],maridaje:'Tostadas, vino tinto'},
+  // QUESOS
+  {id:'q01',name:'Burrata x 250g',brand:'Artesanal',cat:'Quesos',origin:'Argentina',desc:'Pasta hilada. Exterior de mozzarella, interior de straciatella (hilos + crema fresca). Se derrama al cortar. Elaboración diaria.',speech:'Un Imperdible Gastronómico. Para comer sola o con aceite de oliva y pimienta negra rallada al momento. Ideal con prosciutto italiano. Cortarla en 4.',tags:['Pasta hilada','Straciatella','Elaboración diaria'],maridaje:'Aceite de oliva, tomates cherry, rúcula, prosciutto, pesto'},
+  {id:'q02',name:'Parmigiano Reggiano x kg',brand:'Importado DOP',cat:'Quesos',origin:'Italia',desc:'DOP. Parma, Reggio Emilia y Modena. 18+ meses. Sin conservantes. Hormas de 40+ kg. Cristales de proteína.',speech:'El rey de los grana italianos. Importado en hormas enteras de más de 40 kg. Los cristales que se ven son de proteína, señal de maduración.',tags:['DOP','18+ meses','Sin conservantes','Cristales'],maridaje:'Aceto balsámico, higos, nueces, Chianti'},
+  {id:'q03',name:'Grana Padano x kg',brand:'Importado DOP',cat:'Quesos',origin:'Italia',desc:'DOP. El queso más producido en Italia. 9-24 meses. Menos graso que el Parmigiano. Sabor más suave.',speech:'Junto con el Parmigiano Reggiano, el grana italiano de fama mundial. Sabor más suave y sutil, más accesible.',tags:['DOP','9-24 meses','Más accesible'],maridaje:'Pastas, ensaladas, risotto, vino blanco'},
+  {id:'q04',name:'Parmesano Grana Reserva 12 Meses',brand:'RAGNI',cat:'Quesos',origin:'Argentina',desc:'Parmesano nacional de grana pequeña y delicada con 12 meses de estacionado en la cava RAGNI.',speech:'Nuestro clásico Parmesano de Salumeria RAGNI. De grana pequeña y delicada. Condimentado con aceto balsámico como en Modena. Imperdible!',tags:['Nacional','12 meses','Cava RAGNI'],maridaje:'Aceto balsámico, Chianti, Cabernet Sauvignon'},
+  {id:'q05',name:'Grana Padano Galbani',brand:'GALBANI',cat:'Quesos',origin:'Italia',desc:'El queso más producido en Italia. 9-24 meses. Galbani es la marca más famosa y prestigiosa de Italia.',speech:'Galbani, la primera marca de quesos en Italia. Junto al Parmigiano Reggiano, el grana italiano de fama mundial.',tags:['DOP','Galbani','Italia'],maridaje:'Pastas, risotto, ensaladas'},
+  {id:'q06',name:'Brie Artesanal',brand:'Nacional',cat:'Quesos',origin:'Argentina',desc:'Versión argentina del queso francés más famoso. Pasta blanda, corteza enmohecida. 4 estadíos de madurez.',speech:'El rey de los quesos franceses. Suave, cremoso, de pasta color dorada. Marida muy bien con mermelada de frambuesa y chutneys. Champagne extra brut o brut nature.',tags:['Pasta blanda','Corteza enmohecida','4 estadíos'],maridaje:'Mermelada de frambuesa, salmón ahumado, champagne brut nature'},
+  {id:'q07',name:'Brie President Francés',brand:'PRÉSIDENT',cat:'Quesos',origin:'Francia',desc:'Queso francés de pasta blanda y corteza enmohecida. Leche pasteurizada de vaca. Región Brie, ILE de FRANCE.',speech:'Se distingue por su suavidad y cremosidad. Una vez maduro, es más intenso que los nacionales. Para toda la familia.',tags:['Francés','Importado','Pasta blanda'],maridaje:'Igual que el nacional: mermelada, salmón ahumado, champagne'},
+  {id:'q08',name:'Brie de Granja',brand:'Artesanal',cat:'Quesos',origin:'Argentina',desc:'Versión "Fermier" (de granja) del Brie Francés. Con fermentos franceses. Más intenso que el artesanal.',speech:'Versión Fermier del Brie Francés elaborado en Argentina con fermentos franceses. Más intenso que el artesanal.',tags:['Fermier','Fermentos franceses','Intenso'],maridaje:'Mermelada de higos, nueces, vino blanco'},
+  {id:'q09',name:'Gruyere',brand:'Artesanal',cat:'Quesos',origin:'Argentina',desc:'Versión argentina del Gruyere suizo. Con ojos y más picante que el tradicional suizo. Hormas de hasta 40 kg.',speech:'Tradicional queso de ojo y pasta dura, sabor intenso a nuez, dulzón y picante. El ingrediente fundamental para la fondue. Ideal con un Malbec.',tags:['Con ojos','Para fondue','Pasta dura'],maridaje:'Fondue, Malbec, mostaza'},
+  {id:'q10',name:'Gorgonzola Italiana',brand:'Importado DOP',cat:'Quesos',origin:'Italia',desc:'DOP. Penicilium glaucum. Dulce, suave, cremoso. Dos estilos: cremoso/suave (azul) o intenso/picante (verde).',speech:'Clásico queso azul Italiano. Con Mascarpone y almendras forma la "Torta de Gorgonzola", una explosión de sabor.',tags:['DOP','Azul','Piamonte','Lombardía'],maridaje:'Mascarpone, almendras, peras, miel, Barolo'},
+  {id:'q11',name:'Trenza de Mozzarella x 350g',brand:'RAGNI',cat:'Quesos',origin:'Argentina',desc:'Elaborada diariamente con leche de campo fresca. Pasta hilada artesanal. Un clásico de la Salumeria.',speech:'Un clásico de Salumeria RAGNI. Dejarla en agua caliente a 30° unos 10 minutos antes de consumirla, para comerla como si estuviera recién fabricada en Nápoles!',tags:['Pasta hilada','Elaboración diaria','Leche fresca'],maridaje:'Aceite de oliva, tomate, albahaca, prosciutto'},
+  {id:'q12',name:'Taleggio',brand:'Artesanal',cat:'Quesos',origin:'Argentina',desc:'Versión argentina del Taleggio italiano. Cremoso de pasta blanda, corteza suave mohosa. Aromas ácidos con sabor a mantequilla.',speech:'Versión Argentina del tradicional queso Italiano. Cremoso por dentro, con corteza suave de moho en su exterior!',tags:['Pasta blanda','Corteza mohosa','Aromático'],maridaje:'Risotto, pasta, polenta'},
+  {id:'q13',name:'Fol Epi Francés x Kg',brand:'Importado',cat:'Quesos',origin:'Francia',desc:'Queso al estilo Emmental del Valle del Loira, Francia. Leche pasteurizada de vaca. Madura en 3 meses. Con ojos dispersos.',speech:'Elaborado en Francia, queso de ojos dispersos, pasta amarilla y sabor dulzón con reminiscencias a frutas secas. Cabernet Sauvignon o Malbec.',tags:['Valle del Loira','Francia','Con ojos'],maridaje:'Cabernet Sauvignon, Malbec, frutos secos'},
+  {id:'q14',name:'Pecorino Romano',brand:'Importado',cat:'Quesos',origin:'Italia',desc:'Leche de oveja. Lazio, Cerdeña y Grosseto. Maduración mínima 5 meses (mesa) u 8 meses (rallado). Picante.',speech:'Exquisito queso de oveja para rallar. Sabor picante. Ingrediente fundamental para el auténtico pesto italiano!',tags:['Leche de oveja','Para rallar','Para pesto'],maridaje:'Pesto, pasta, gratinados'},
+  {id:'q15',name:'Roquefort Societé',brand:'SOCIETÉ',cat:'Quesos',origin:'Francia',desc:'Queso Roquefort con apelación de origen. Leche de oveja. Madurado en las cuevas naturales de Roquefort.',speech:'Gusto inconfundible del exclusivo sabor que le da la leche de oveja. Original Roquefort madurado en cuevas naturales.',tags:['AOC','Leche de oveja','Cuevas naturales'],maridaje:'Peras, miel, Sauternes, nueces'},
+  {id:'q16',name:'Rulo de Cabra',brand:'Artesanal',cat:'Quesos',origin:'Francia',desc:'Tradicional queso francés de cabra fresco en formato rulo.',speech:'De sabor distinguido, suave, delicado. Riquísimo para combinar tanto con dulce como salado.',tags:['Cabra','Fresco','Rulo'],maridaje:'Miel, nueces, ensalada, vino blanco'},
+  {id:'q17',name:'Emmental',brand:'Artesanal',cat:'Quesos',origin:'Argentina',desc:'Queso suizo de ojos grandes. Mayor consumo en Francia. Sabor dulzón láctico y a nuez. En bloque de corazón.',speech:'En bloque de Corazón de Emmental ideal para la picada.',tags:['Con ojos grandes','Dulzón','Para picada'],maridaje:'Fondue, sándwiches, fondue'},
+  {id:'q18',name:'Queso Manchego Aretxaga',brand:'ARETXAGA',cat:'Quesos',origin:'Argentina',desc:'Curado: 6 meses. Semicurado: 3 meses. Elaborado al estilo del manchego español.',speech:'Queso tipo manchego, con la textura y el sabor característico del manchego español.',tags:['Estilo manchego','Curado','Semicurado'],maridaje:'Membrillo, vino tinto, aceitunas'},
+  {id:'q19',name:'Queso de Oveja Semicurado Aretxaga',brand:'ARETXAGA',cat:'Quesos',origin:'Argentina',desc:'Queso de oveja semicurado, elaborado con técnicas tradicionales.',speech:'Queso de oveja semicurado, intenso y sabroso.',tags:['Leche de oveja','Semicurado'],maridaje:'Membrillo, vino tinto, higos'},
+  {id:'q20',name:'Jersey de Vaca x kg',brand:'La Vigna Láctea',cat:'Quesos',origin:'Uruguay',desc:'Vaca Jersey alimentada a pastos naturales, Colonia Valdense Uruguay. Semiduro, gustoso, terroso y mantecoso. Madurado en cenizas vegetales 3-6 meses.',speech:'Queso semiduro de Vaca Jersey de pastura natural. Mantecoso con notas a frutos secos. La raza Jersey ofrece leche más digerible y sabrosa.',tags:['Vaca Jersey','Pastura natural','Cenizas vegetales','Uruguay'],maridaje:'Miel, frutos secos, vino tinto'},
+  {id:'q21',name:'Queso Crema Arla',brand:'ARLA',cat:'Quesos',origin:'Europa',desc:'Queso crema de ingredientes naturales. Sin conservantes, aditivos ni colorantes.',speech:'Ideal en sándwiches, tostadas, galletas y envolturas. También para cocinar, hornear y hacer salsas para dipear.',tags:['Sin conservantes','Queso crema','Natural'],maridaje:'Tostadas, sándwiches, salsas'},
+  // VENTIMIGLIA
+  {id:'v01',name:'Patagonzola',brand:'VENTIMIGLIA',cat:'Ventimiglia',origin:'Patagonia',desc:'70% vaca jersey + 30% oveja. Azul de corteza desnuda. Masa mantecosa y cremosa. Horma 5 kg.',speech:'No pretende ser igual al gorgonzola, tiene su peculiar personalidad. La corteza desnuda le da sabores más complejos. Acompañar con Pera asada, miel y nueces tostadas.',tags:['70% Jersey','30% Oveja','Azul','Corteza desnuda'],maridaje:'Pera asada, miel, nueces tostadas, oporto'},
+  {id:'v02',name:'Cuatro Esquinas',brand:'VENTIMIGLIA',cat:'Ventimiglia',origin:'Patagonia',desc:'Mínimo 12 meses de maduración. Horma de 26 kg. Con cristales. Puro vaca jersey. Ideal en escamas.',speech:'El más grande de nuestra familia. 12 meses de maduración con cristales. Puro de vaca jersey. Ideal en escamas para apreciar su sabor y textura únicos.',tags:['12+ meses','26 kg','Cristales','Jersey'],maridaje:'Aceto balsámico, nueces, Malbec reserva'},
+  {id:'v03',name:'Blue Couly',brand:'VENTIMIGLIA',cat:'Ventimiglia',origin:'Patagonia',desc:'Azul estilo inglés (Stilton). Técnica de cheddarizado. Corteza desnuda. Horma 2.5 kg.',speech:'Inspirado en el Stilton inglés, cheddarizado. Los nuestros tienen corteza desnuda, eso da sabores más complejos y mayor personalidad.',tags:['Azul','Stilton','Cheddarizado','Corteza desnuda'],maridaje:'Nueces, miel, oporto, peras'},
+  {id:'v04',name:'Saint Maureen',brand:'VENTIMIGLIA',cat:'Ventimiglia',origin:'Patagonia',desc:'Queso de moho muy cremoso. Hongos en superficie. 100% vaca jersey. Estilo francés. Horma 1.5 kg.',speech:'Queso de pasta blanda con hongos en superficie. Se madura desde la corteza hacia el interior. Marida perfecto con vinos blancos y frutos secos.',tags:['Hongos en superficie','Jersey','Estilo francés'],maridaje:'Vino blanco, frutos secos, miel de flores'},
+  {id:'v05',name:'Cendre del Valle',brand:'VENTIMIGLIA',cat:'Ventimiglia',origin:'Patagonia',desc:'Inspirado en el Morbier francés. Puro de leche jersey con cenizas de frutales (perales y manzanos del valle) en el centro. Horma 8 kg.',speech:'Cendre significa cenizas en francés. Las cenizas provienen de las ramas de poda de perales y manzanos del valle patagónico. Único y original.',tags:['Cenizas frutales','Jersey','Morbier','Patagonia'],maridaje:'Vino blanco, miel, frutos secos'},
+  {id:'v06',name:'Rumel',brand:'VENTIMIGLIA',cat:'Ventimiglia',origin:'Patagonia',desc:'Nombrado en lengua mapuche (desde siempre, por siempre y para siempre). Solo 45 días. Semiduro. Pequeños ojos. Horma 3.5 kg.',speech:'Queso semiduro joven, solo 45 días de maduración para lograr una cremosidad especial, pequeños ojitos y un sabor sutil que tienen que probar.',tags:['Mapuche','45 días','Semiduro','Ojos naturales'],maridaje:'Vino blanco, miel, jamón'},
+  {id:'v07',name:'Toscano',brand:'VENTIMIGLIA',cat:'Ventimiglia',origin:'Patagonia',desc:'Puro de vaca jersey. Corteza tratada con vino. 10 meses de maduración. Parecido al Comte. Horma 8 kg.',speech:'Queso semiduro de vaca jersey, madurado 10 meses. La corteza es tratada con vino lo que le aporta un carácter especial.',tags:['Jersey','10 meses','Corteza en vino'],maridaje:'Vino tinto, frutos secos, membrillo'},
+  {id:'v08',name:'Sangre Azul',brand:'VENTIMIGLIA',cat:'Ventimiglia',origin:'Patagonia',desc:'Queso azul muy suave. Puro vaca jersey. Color amarillo-anaranjado por el achiote (colorante natural). Horma 2.5 kg.',speech:'Queso azul muy suave, color anaranjado natural por el achiote. Para quienes quieren iniciarse en los quesos azules con algo suave.',tags:['Azul suave','Achiote','Jersey','Color natural'],maridaje:'Miel, peras, vino blanco'},
+  {id:'v09',name:'Azul 3 Leches',brand:'VENTIMIGLIA',cat:'Ventimiglia',origin:'Patagonia',desc:'Queso azul de tres leches (vaca, cabra y oveja). 60 días de afinado. Presencias y sabores de 3 especies. Horma 2.5 kg.',speech:'Queso azul de tres leches: vaca, cabra y oveja. Cada leche aporta su personalidad al queso. 60 días de afinado.',tags:['3 leches','60 días','Azul'],maridaje:'Miel, nueces, oporto'},
+  {id:'v10',name:'Doquin Blue',brand:'VENTIMIGLIA',cat:'Ventimiglia',origin:'Patagonia',desc:'Leche Jersey. Híbrido entre azul y brie. Hongos blancos (camemberti) exterior y azules (roqueforti) interior. Formato cuadrado 400-600g.',speech:'Queso híbrido donde hongos azules y blancos conviven en armonía. La trilogía Doquin de Mauricio Couly: Blanc, Blue y Rouge.',tags:['Jersey','Azul y Brie','Hongos dobles','Cuadrado'],maridaje:'Vino blanco, miel, frutos secos'},
+  {id:'v11',name:'Gascony de Cabra',brand:'VENTIMIGLIA',cat:'Ventimiglia',origin:'Patagonia',desc:'Puro de leche de cabra de pasturas de primavera. Queso blando con hongos en superficie. A los 60 días cambia notablemente. Corteza lavada.',speech:'Queso de cabra de pasturas de primavera. Por la acción de los hongos se madura desde la superficie hacia el interior. A más maduración, sabor más intenso.',tags:['Cabra','Hongos en superficie','Primavera'],maridaje:'Vino blanco, miel de flores, nueces'},
+  // CERVEZAS
+  {id:'c01',name:'Erdinger Dunkel',brand:'ERDINGER',cat:'Cervezas',origin:'Alemania',desc:'Maltas oscuras de cebada y trigo. Notas de caramelo, nuez y pan. Creada en 1989 como regalo de cumpleaños.',speech:'Cerveza Alemana de maltas oscuras con aromas tostados. Notas de Caramelo, nuez y pan! Nació como regalo de cumpleaños en 1989 y fue tan buena que la lanzaron al mercado.',tags:['Dunkel','Maltas oscuras','Tostada'],maridaje:'Fiambres, quesos curados, guisos'},
+  {id:'c02',name:'Erdinger Rubia Trigo',brand:'ERDINGER',cat:'Cervezas',origin:'Alemania',desc:'Weissbier. Color rubio, leve turbiedad. 5.3% alcohol. Notas a lúpulo, levadura, frutal y cítrico.',speech:'Cerveza de trigo alemana. Sabor dulce, poco amargor, buen cuerpo y regusto armónico. La más refrescante y versátil.',tags:['Weissbier','5.3% alc.','Frutal'],maridaje:'Quesos suaves, mariscos, pizza'},
+  {id:'c03',name:'Paulaner Oktoberfest',brand:'PAULANER',cat:'Cervezas',origin:'Alemania',desc:'Solo se elabora para el Oktoberfest de Munich. Color dorado intenso. Equilibrio lúpulo-malta.',speech:'Esta cerveza SOLO se elabora para el Oktoberfest. Ahí es donde pertenece, junto con toda la diversión de la feria.',tags:['Oktoberfest','Edición especial','Munich'],maridaje:'Pretzels, salchichas, queso gouda'},
+  {id:'c04',name:'Paulaner Munchner Hell',brand:'PAULANER',cat:'Cervezas',origin:'Alemania',desc:'Clásico de Munich y Baviera. Dorado brillante. Maltas suaves, toque dulce y lúpulo suave al fondo.',speech:'Un verdadero clásico bávaro. Maltas suaves y elegantes con un toque de dulzura. Puro estilo de vida bávaro.',tags:['Munich','Bávara','Dorada'],maridaje:'Pretzels, fiambres, quesos suaves'},
+  {id:'c05',name:'Paulaner Rubia Trigo',brand:'PAULANER',cat:'Cervezas',origin:'Alemania',desc:'Cerveza de trigo alemana de la familia Paulaner. Refrescante y afrutada.',speech:'Cerveza de trigo de la casa Paulaner. Refrescante, afrutada y perfecta para acompañar quesos suaves.',tags:['Trigo','Rubia','Refrescante'],maridaje:'Quesos suaves, ensaladas, mariscos'},
+  {id:'c06',name:'Cerveza Trooper',brand:'TROOPER',cat:'Cervezas',origin:'Gran Bretaña',desc:'Premium británica inspirada en Iron Maiden. Robinsons Brewery. Lúpulos Bobek, Goldings y Cascade.',speech:'Inspirada en Iron Maiden, elaborada artesanalmente en Robinsons Brewery. Sabores de malta con notas cítricas. Un producto para contar su historia.',tags:['Pale Ale','Iron Maiden','Gran Bretaña'],maridaje:'Carnes a la parrilla, quesos maduros'},
+  {id:'c07',name:"Tennent's IPA",brand:"TENNENT'S",cat:'Cervezas',origin:'Escocia',desc:'IPA escocesa de color ámbar. Aroma complejo, sabor a lúpulo, ligeramente amarga con notas dulces a caramelo.',speech:'IPA escocesa con aroma complejo, sabor a lúpulo y notas dulces a caramelo. Para los amantes del lúpulo.',tags:['IPA','Escocesa','Ámbar','Lúpulo'],maridaje:'Hamburguesas, carnes, quesos fuertes'},
+  {id:'c08',name:'Itala Pilsen',brand:'ITALA',cat:'Cervezas',origin:'Italia',desc:'Clásica Pilsen italiana. Dorada, refrescante.',speech:'Clásica Pilsen Italiana. Ligera, refrescante y versátil.',tags:['Pilsen','Italiana','Clásica'],maridaje:'Pizza, pasta, mariscos'},
+  {id:'c09',name:'Peroni',brand:'PERONI',cat:'Cervezas',origin:'Italia',desc:'La cerveza italiana. 4.7% alc. Producida desde 1864. Malta 100% italiana.',speech:'Peroni es la cerveza italiana que une a todos, de Norte a Sur. Producida desde 1864 con malta 100% italiana.',tags:['Italia','1864','4.7% alc.'],maridaje:'Pizza, pasta, mariscos'},
+  {id:'c10',name:'Boris AC/DC',brand:'BORIS',cat:'Cervezas',origin:'Argentina',desc:'Rubia intensa, refrescante y con espuma persistente. El verdadero sabor del rock para fanáticos de AC/DC.',speech:'El verdadero sabor del rock para fanáticos de Angus Young, Brian Johnson y compañía.',tags:['Rock','Rubia','Argentina'],maridaje:'Carnes, picadas, pizza'},
+  // ENCURTIDOS
+  {id:'e01',name:'Anchoas Hernan Viva',brand:'HERNAN VIVA',cat:'Encurtidos',origin:'Argentina',desc:'Engraulis Anchoita. Estilo Mar Cantábrico. Curadas 1 año en sal. El jamón crudo del mar.',speech:'Especialidad única. Hechas como las Cantábricas Españolas. Curadas 1 año en sal. El Jamón Crudo del mar.',tags:['1 año en sal','Cantábricas','Chef Hernan Viva'],maridaje:'Tostadas, manteca, aceite de oliva, vino blanco'},
+  {id:'e02',name:'Boquerones Hernan Viva',brand:'HERNAN VIVA',cat:'Encurtidos',origin:'Argentina',desc:'Engraulis Anchoita. Cocidos en vinagre de Torrontés. Curados en aceite de oliva. Color blanco, más ácido que la anchoa.',speech:'Elaboración del Chef Hernan Viva. Tamaño seleccionado, cocido en vinagre de torrontés y luego curado en oliva. Ideal en tostadas.',tags:['Vinagre Torrontés','Blanco','Curado en oliva'],maridaje:'Tostadas, aceitunas, cerveza rubia'},
+  {id:'e03',name:'Colatura de Anchoa 180ml',brand:'HERNAN VIVA',cat:'Encurtidos',origin:'Argentina',desc:'Líquido ámbar: la sal que se funde en la maduración con la grasa del pescado. Potenciador natural de alimentos. Umami puro.',speech:'El oro líquido del mar, lo llaman en Italia. Umami puro. Con unas gotas potenciás arroces, salsas, aderezos. También llamado Garum.',tags:['Umami','Potenciador','Garum','Colatura'],maridaje:'Arroces, salsas, aderezos, pastas'},
+  {id:'e04',name:'Melanzane Sott\'Olio 250g',brand:'Artesanal',cat:'Encurtidos',origin:'Argentina',desc:'Receta calabresa de la Tía Nucenza. Sin hervir. Curadas con sal y limón. Versión suave y picante (peperoncino). Vida útil 1 año.',speech:'Receta calabresa tradicional que le dio la Tía Nucenza a su sobrino. La versión suave y la picante con peperoncino. Irresistibles y delicadas!',tags:['Receta calabresa','Sin hervir','1 año vida útil'],maridaje:'Antipasto, pizza, pasta, queso fresco'},
+  {id:'e05',name:'Melanzane Sott\'Olio 360g',brand:'Artesanal',cat:'Encurtidos',origin:'Argentina',desc:'Versión grande de las melanzane. Misma receta calabresa de la Tía Nucenza.',speech:'La misma receta irresistible en formato familiar. Ideal para compartir.',tags:['Receta calabresa','360g','Sin hervir'],maridaje:'Antipasto, pizza, pasta'},
+  {id:'e06',name:'Aceite de Trufa Negra Urbani',brand:'URBANI',cat:'Encurtidos',origin:'Italia',desc:'Aceite de oliva con trufa negra. Urbani, una de las marcas más prestigiosas en trufas del mundo. Condimento final.',speech:'Con solo un par de gotas vas a lograr realzar el sabor de pastas, risottos, carnes o incluso papas, transformando un plato en una experiencia premium.',tags:['Urbani','Trufa negra','Condimento final'],maridaje:'Pasta fresca, risotto, papas, huevos revueltos'},
+  {id:'e07',name:'Funghi Sott\'Olio',brand:'Artesanal',cat:'Encurtidos',origin:'Argentina',desc:'Hongos italianos en aceite. Receta italiana.',speech:'Hongos en aceite de oliva al estilo italiano. Ideal para antipasto, pizza o pasta.',tags:['Hongos','Aceite de oliva','Italiano'],maridaje:'Antipasto, pizza, pasta, risotto'},
+  {id:'e08',name:'Tomates Secos Jumbalay',brand:'JUMBALAY',cat:'Encurtidos',origin:'Argentina',desc:'Tomates secos de calidad premium.',speech:'Tomates secos intensos y sabrosos. Ideales para pastas, pizzas, antipastos y tablas de quesos.',tags:['Tomates secos','Premium'],maridaje:'Pasta, pizza, queso fresco, ricotta'},
+  {id:'e09',name:'Aceitunas Negras Condimentadas',brand:'Artesanal',cat:'Encurtidos',origin:'Argentina',desc:'Marinadas en aceite de girasol con ají molido, provenzal y pimentón. Kosher. Veganas. Sin conservantes.',speech:'Calidad superior, seleccionadas una a una. 100% naturales. Sin conservantes ni aditivos artificiales. Certificación Kosher y Vegana.',tags:['Kosher','Vegana','Sin conservantes','Condimentadas'],maridaje:'Picadas, antipastos, pan'},
+  {id:'e10',name:'Salmon Chileno Ahumado Superbe',brand:'SUPERBE',cat:'Encurtidos',origin:'Chile',desc:'Salmón chileno ahumado a leña.',speech:'Salmón ahumado a leña con una textura y sabor incomparables.',tags:['Ahumado a leña','Chile','Premium'],maridaje:'Queso crema, blinis, alcaparras, vino blanco'},
+  {id:'e11',name:'IKRA (Simil Caviar)',brand:'IKRA',cat:'Encurtidos',origin:'Argentina',desc:'IKRA Black (simil caviar negro), IKRA Red (simil caviar rojo), IKRA Salmón (simil huevas de salmón).',speech:'Black: sabor intenso y fresco. Red: sabor suave y fresco. Salmón: sutilmente ahumado. Para una experiencia gourmet accesible.',tags:['Simil caviar','Black','Red','Salmón'],maridaje:'Blinis, queso crema, tostadas'},
+  // PANES
+  {id:'pa01',name:'Baguetín',brand:'RAGNI',cat:'Panes',origin:'Argentina',desc:'Masa madre natural. Harina integral, trigo y aceite de oliva. Sin aditivos. Crocante por fuera, suave por dentro. Cocción: 18 min.',speech:'Elaborado con masa madre natural, sin aditivos. Antiguas recetas Europeas que rescatan la tradición del más rico pan artesanal. Crocante por fuera y suave por dentro.',tags:['Masa madre','Sin aditivos','18 min'],maridaje:'Jamón, quesos, aceite de oliva, fiambres'},
+  {id:'pa02',name:'Baguette de Tradición',brand:'RAGNI',cat:'Panes',origin:'Argentina',desc:'Masa madre. Harina integral y aceite de oliva. Rinde para 3-4 personas. Cocción: 22 min.',speech:'Ideal para compartir. Rinde para 3 a 4 personas. Elaborado con masa madre natural, sin aditivos.',tags:['Masa madre','Sin aditivos','3-4 personas','22 min'],maridaje:'Fondue, tabla de quesos, jamones'},
+  // DULCES
+  {id:'d01',name:'Membrillo Rubio Profecia',brand:'PROFECIA',cat:'Dulces',origin:'Argentina',desc:'Color original del membrillo. Proceso artesanal. Más suave y dulce. Transmite mejor el sabor de la fruta original.',speech:'El membrillo en su color original, tal como es la fruta. Proceso más artesanal. Más suave, más dulce.',tags:['Artesanal','Color natural','Suave y dulce'],maridaje:'Queso manchego, queso brie, tostadas'},
+  {id:'d02',name:'Membrillo Rojo Profecia',brand:'PROFECIA',cat:'Dulces',origin:'Argentina',desc:'Rojo por pigmentos para diferenciarlo. Un poco más ácido que el rubio. Elaboración más industrial.',speech:'El clásico membrillo rojo. Un poco más ácido que el rubio. Ideal para acompañar quesos duros.',tags:['Rojo','Más ácido'],maridaje:'Queso manchego, queso curado, pan'},
+  {id:'d03',name:'Budín Panneforte 440g',brand:'Artesanal',cat:'Dulces',origin:'Argentina',desc:'Con almendras, pasas de uva rubias y negras, y cáscara de naranja glaseada. 30 días de duración desde elaboración.',speech:'Budín italiano denso y especiado. Con almendras, pasas y cáscara de naranja glaseada.',tags:['Almendras','Pasas','Naranja glaseada','30 días'],maridaje:'Vino dulce, espumante'},
+  // FONDUE
+  {id:'fo01',name:'Fondue Grande',brand:'RAGNI',cat:'Fondue',origin:'Argentina',desc:'Kit completo para 4-6 personas: Gruyere, Emmental, Holanda, Vino Blanco, 2 Baguettes masa madre, Pepinitos y Salchichitas.',speech:'En esta caja encontrás todos los productos para armar una clásica Fondue de quesos al mejor estilo Suizo. La Fondue no espera a nadie!',tags:['4-6 personas','Todo incluido','Estilo suizo'],maridaje:'Vino blanco seco, kirsch, papines, tomatitos cherry'},
+  {id:'fo02',name:'Fondue Chica',brand:'RAGNI',cat:'Fondue',origin:'Argentina',desc:'Kit para 2-3 personas: Gruyere, Emmental, Holanda, Vino Blanco, 1 Baguette, Pepinitos y Salchichitas.',speech:'La versión compacta de la Fondue Grande, ideal para una pareja o trío. La Fondue no espera a nadie!',tags:['2-3 personas','Todo incluido'],maridaje:'Vino blanco seco, kirsch'},
+  // GRANJA
+  {id:'g01',name:'Yogur Natural Pasturas de Cazón',brand:'PASTURAS DE CAZÓN',cat:'Granja',origin:'Argentina',desc:'100% natural, sin conservantes ni aditivos. Leche de vaca Jersey A2 de pastoreo natural. Varios formatos: 160g, 800g, 3kg.',speech:'Yogur elaborado con leche de vaca Jersey A2 de pastoreo agroecológico. Sin conservantes, sin aditivos. Lo más natural que existe.',tags:['Vaca Jersey','A2','Agroecológico','Sin aditivos'],maridaje:'Frutas frescas, granola, miel'},
+  {id:'g02',name:'Yogur con Colchón de Frutas Pasturas de Cazón',brand:'PASTURAS DE CAZÓN',cat:'Granja',origin:'Argentina',desc:'Yogur con mermelada artesanal de frutillas, frambuesas o moras cultivadas en huerta propia sin fertilizantes.',speech:'Yogur con mermelada elaborada con fruta de nuestra huerta propia. Frutillas, frambuesas y moras sin agroquímicos.',tags:['Fruta propia','Huerta sin agroquímicos','A2'],maridaje:'Solo, con granola, frutas frescas'},
+  // NAVIDEÑOS
+  {id:'n01',name:'Panettone Genovés 850g',brand:'Artesanal',cat:'Navideños',origin:'Argentina',desc:'Masa concentrada con glaceado de almendras. Con pasas, nueces, avellanas, cáscara de naranja y amaretto.',speech:'Del gusto preferido de los Argentinos. Masa concentrada con glaceado de almendras, pasas, nueces, avellanas y amaretto.',tags:['Genovés','Glaceado almendras','Amaretto'],maridaje:'Vino espumante, champagne, té'},
+  {id:'n02',name:'Panettone Milanés 600g',brand:'Artesanal',cat:'Navideños',origin:'Argentina',desc:'Con pasas y frutas confitadas. Masa suave y esponjosa. El gusto preferido de los italianos.',speech:'El gusto preferido de los italianos. Masa suave y esponjosa con pasas y frutas confitadas.',tags:['Milanés','Suave','Esponjoso'],maridaje:'Vino espumante, espumante, vino dulce'},
+  {id:'n03',name:'Panettone Di Pasticceria 1kg',brand:'Importado',cat:'Navideños',origin:'Italia',desc:'Fabricado en Italia. Antigua receta tradicional. Esponjoso y delicioso. Cascaritas de naranja, masa liviana, pasas de uva.',speech:'Fabricado en Italia con antigua receta tradicional. El estilo más consumido en Italia. Esponjoso y delicioso.',tags:['Italia','Importado','Tradicional'],maridaje:'Champagne, prosecco, vino dulce'},
+];
+
+// ─── STATE ────────────────────────────────────────────────────────────────────
+const EMPLOYEES = ['Ricardo','Nicolas','Rocio','Sergio','Maxi P','Maxi C','Romina','Sabrina H','Sabrina O'];
+
+// Inactive products stored in localStorage
+function getInactive(){ try{ return JSON.parse(localStorage.getItem('ragni_inactive')||'[]'); }catch(e){ return []; } }
+function setInactive(arr){ try{ localStorage.setItem('ragni_inactive',JSON.stringify(arr)); }catch(e){} }
+function isActive(id){ return !getInactive().includes(id); }
+
+function getActiveProducts(){ return ALL_PRODUCTS.filter(p=>isActive(p.id)); }
+
+let currentCat='all', currentSearch='', selectedProduct=null;
+let currentView='catalogo';
+
+// ─── QUIZ STATE ───────────────────────────────────────────────────────────────
+const QUIZ_QUESTIONS=[
+  {q:"¿De qué raza es el cerdo del Jamón Cinco Jotas 5J?",opts:["Raza Blanca Landrace","100% Ibérica","50% Ibérica","Duroc"],ans:1,cat:"Patas y Sobres",exp:"El 5J es 100% Ibérico, criado libremente en las dehesas de Jabugo y alimentado exclusivamente a bellotas."},
+  {q:"¿Cuántos meses de curación tiene como mínimo el Joselito?",opts:["12 meses","18 meses","24 meses","Más de 36 meses"],ans:3,cat:"Patas y Sobres",exp:"El Joselito está curado más de 36 meses. Solo lleva jamón y sal marina. Es considerado el mejor jamón del mundo."},
+  {q:"¿Cuánto pesa aproximadamente la Pata Negra Ibérica La Alegría?",opts:["6-7 kg","7 kg","8 kg","9 kg"],ans:2,cat:"Patas y Sobres",exp:"La Pata Negra Ibérica tiene un peso aproximado de 8 kg, es 50% Ibérica con cebo de campo y 24 meses de curación."},
+  {q:"¿Qué incluye la Pata Serrano con Jamonera?",opts:["Solo la pata","Pata + jamonera de madera noble","Pata + jamonera básica + cuchillo","Pata + cuchillo profesional"],ans:2,cat:"Patas y Sobres",exp:"Incluye una jamonera básica desarmada y un cuchillo simple. El kit ideal para incursionar en el arte del corte."},
+  {q:"¿Cuántos años de curación tiene el Sobre Joselito Vintage?",opts:["3 años","5 años","7 años","10 años"],ans:2,cat:"Patas y Sobres",exp:"El Sobre Joselito Vintage tiene más de 84 meses, es decir más de 7 años de curación."},
+  {q:"¿Cuál es el jamón más económico del catálogo?",opts:["Pata Serrano Español","Pata Hispano Nacional","Pata Bayona 12 Meses","Pata Negra Ibérica"],ans:2,cat:"Patas y Sobres",exp:"La Pata Bayona 12 Meses Nacional es la más económica. Ideal para regalar y aprender a cortar."},
+  {q:"¿Qué significa DOP en el Prosciutto di Parma?",opts:["Dieta Óptima Proteica","Denominación de Origen Protegida","Distribución Oficial de Producto","Denominación Orgánica Protegida"],ans:1,cat:"Fiambres",exp:"DOP = Denominación de Origen Protegida. El Parma solo puede hacerse en Parma, con cerdos italianos seleccionados."},
+  {q:"¿Cuántos meses mínimo se cura el Prosciutto San Daniele?",opts:["9 meses","12 meses","15 meses","24 meses"],ans:2,cat:"Fiambres",exp:"El San Daniele se cura entre 15 y 18 meses, exclusivamente en San Daniele del Friuli."},
+  {q:"¿Con qué está condimentada la Mortadella Italiana Levoni?",opts:["Aceitunas","Pistachos","Nueces","Pimentón"],ans:1,cat:"Fiambres",exp:"La Mortadella Levoni de Bologna está condimentada con pistachos. La mortadella auténtica italiana."},
+  {q:"¿De qué parte del cerdo viene el Guanciale?",opts:["Panceta (panza)","Lomo","Mejilla y cuello","Pata trasera"],ans:2,cat:"Fiambres",exp:"El Guanciale viene de la mejilla y parte del cuello, parte más noble que la panceta. Da una intensidad superior, perfecta para la carbonara."},
+  {q:"¿Cómo se usa la Nduja, a diferencia del chorizo?",opts:["Se corta en rodajas finas","Se ralla como el queso","Se unta o se funde en preparaciones calientes","Se sirve congelada"],ans:2,cat:"Fiambres",exp:"A diferencia del chorizo, la Nduja no se corta en rodajas; se unta o se funde en caliente. Ideal en crostini, pastas o pizza con burrata."},
+  {q:"¿Cuál es la diferencia entre el Salame Etiqueta Negra y el Roja?",opts:["El color del envoltorio","El Negra tiene 45% vacuna y más estacionado; el Roja 30% vacuna y menos","El Negra es más picante","El Roja es el premium"],ans:1,cat:"Fiambres",exp:"El Etiqueta Negra tiene 45% carne vacuna y tripa natural, 20-30 días. El Roja tiene 30% vacuna y tripa fibrosa, 15-20 días. El Negra es el premium."},
+  {q:"¿De dónde son los Salames de la familia Grion?",opts:["Mendoza","Córdoba Capital","Colonia Caroya","San Juan"],ans:2,cat:"Fiambres",exp:"Colonia Caroya, Córdoba. Fundada por inmigrantes friulanos. Hoy es la capital del salame colonial argentino."},
+  {q:"¿Cuál es el tip clave para servir la Trenza de Mozzarella?",opts:["Servirla directo del frío","Dejarla 10 min en agua a 30°","Calentarla 20 min al horno","Congelarla antes"],ans:1,cat:"Quesos",exp:"Dejarla en agua caliente a 30° (como sale de la canilla) unos 10 minutos para comerla como si estuviera recién fabricada en Nápoles."},
+  {q:"¿Qué combinación recomienda el speech del Gorgonzola?",opts:["Con tomates secos","Con Mascarpone y almendras","Con aceite de trufa","Con membrillo rubio"],ans:1,cat:"Quesos",exp:"Con Mascarpone y almendras forma la 'Torta de Gorgonzola'. Una de nuestras recomendaciones estrella."},
+  {q:"¿Cuánto pesan las hormas de Parmigiano Reggiano que trabaja RAGNI?",opts:["10 kg","20 kg","Más de 40 kg","60 kg"],ans:2,cat:"Quesos",exp:"RAGNI importa hormas enteras de más de 40 kg. Los cristales son de proteína, señal de maduración correcta."},
+  {q:"¿Qué diferencia al Grana Padano del Parmigiano Reggiano?",opts:["El Grana madura más rápido y es más accesible","El Grana es más caro","El Grana tiene más grasa","Son exactamente iguales"],ans:0,cat:"Quesos",exp:"El Grana Padano madura entre 9-24 meses (más rápido) y es más accesible. Sabor un poco más suave que el PR."},
+  {q:"¿A cuántos estadíos de maduración puede llegar el Brie Artesanal?",opts:["2","3","4","5"],ans:2,cat:"Quesos",exp:"El Brie tiene 4 estadíos: Nuevo, Tierno, Maduro y Pasado. A más maduro, más cremoso e intenso."},
+  {q:"¿Qué indica la presencia de cristales en el Parmigiano Reggiano?",opts:["Que está en mal estado","Que es proteína, señal de buena maduración","Que tiene sal en exceso","Que es adulterado"],ans:1,cat:"Quesos",exp:"Los cristales son de proteína (aminoácidos) concentrados durante la larga maduración. Son una señal de calidad."},
+  {q:"¿Qué maridaje recomienda el speech de la Burrata?",opts:["Con vino tinto y fiambres","Aceite de oliva, tomate, pimienta negra rallada al momento","Con queso azul y miel","Con pasta gratinada fría"],ans:1,cat:"Quesos",exp:"La Burrata se recomienda con aceite de oliva y pimienta negra rallada al momento. Cortarla en 4 para que se derrame la straciatella."},
+  {q:"¿De qué leches está hecho el Patagonzola?",opts:["Solo vaca jersey","Vaca jersey y cabra","Vaca jersey (70%) y oveja (30%)","Tres leches"],ans:2,cat:"Ventimiglia",exp:"El Patagonzola es 70% leche de vaca jersey y 30% leche de oveja. No pretende ser igual al gorgonzola, tiene su propia personalidad."},
+  {q:"¿Qué diferencia a los quesos Ventimiglia de la mayoría de los azules argentinos?",opts:["Son más baratos","Tienen corteza desnuda, sin papel aluminio","Son de importación","Se elaboran con leche de cabra"],ans:1,cat:"Ventimiglia",exp:"Casi todos los azules argentinos se envuelven en papel aluminio. Los Ventimiglia maduran con la corteza al aire, generando sabores más complejos."},
+  {q:"¿Cuántos meses mínimo madura el Cuatro Esquinas?",opts:["3 meses","6 meses","12 meses","18 meses"],ans:2,cat:"Ventimiglia",exp:"El Cuatro Esquinas tiene mínimo 12 meses, es el queso más grande de la familia (horma 26 kg). Ideal en escamas."},
+  {q:"¿En qué está inspirado el Blue Couly de Ventimiglia?",opts:["Gorgonzola italiano","Roquefort francés","Stilton inglés","Maroilles francés"],ans:2,cat:"Ventimiglia",exp:"El Blue Couly está inspirado en el Stilton inglés. Usa técnica de cheddarizado con corteza desnuda."},
+  {q:"¿Qué maridaje recomienda el speech del Patagonzola?",opts:["Miel y almendras","Pera asada, miel y nueces tostadas","Mermelada de frambuesa","Aceite de trufa"],ans:1,cat:"Ventimiglia",exp:"El speech recomienda Pera asada, miel y nueces tostadas. La combinación dulce-salada potencia el azul."},
+  {q:"¿Cuánto alcohol tiene la Erdinger Rubia Trigo?",opts:["4.2%","5%","5.3%","6%"],ans:2,cat:"Cervezas",exp:"La Erdinger Weissbier tiene 5.3% de alcohol. Sabor dulce, poco amargor, buen cuerpo y regusto armónico."},
+  {q:"¿En qué año fue creada la Erdinger Dunkel?",opts:["1952","1975","1989","2001"],ans:2,cat:"Cervezas",exp:"La Erdinger Dunkel fue creada en 1989 como regalo de cumpleaños. Le gustó tanto que la lanzaron al mercado."},
+  {q:"¿De qué banda de rock está inspirada la cerveza Trooper?",opts:["AC/DC","Metallica","Iron Maiden","Led Zeppelin"],ans:2,cat:"Cervezas",exp:"Trooper está inspirada en Iron Maiden, elaborada en Robinsons Brewery con lúpulos Bobek, Goldings y Cascade."},
+  {q:"¿Cuándo se elabora la Paulaner Oktoberfest?",opts:["Todo el año","Solo en verano","Solo para el Oktoberfest","En primavera"],ans:2,cat:"Cervezas",exp:"La Paulaner Oktoberfest SOLO se elabora para el Oktoberfest de Munich. Eso la hace especial."},
+  {q:"¿Cuánto tiempo se curan las Anchoas Hernan Viva?",opts:["3 meses","6 meses","1 año","2 años"],ans:2,cat:"Encurtidos",exp:"Las Anchoas Hernan Viva se curan 1 año en sal, al estilo del Mar Cantábrico. Por eso se las llama 'el jamón crudo del mar'."},
+  {q:"¿Cuál es la diferencia entre las Anchoas y los Boquerones Hernan Viva?",opts:["Son iguales","La anchoa es curada en sal (oscura); el boquerón es cocido en vinagre (blanco y más ácido)","El boquerón se cura más tiempo","La anchoa es más ácida"],ans:1,cat:"Encurtidos",exp:"La anchoa se cura en sal (oscura, intensa). El boquerón se cocina en vinagre de Torrontés, luego curado en oliva (blanco, más ácido)."},
+  {q:"¿Qué es la Colatura de Anchoa?",opts:["Un tipo de anchoa entera","El líquido ámbar que resulta de la maduración de las anchoas","Una ensalada italiana","Un aceite aromatizado"],ans:1,cat:"Encurtidos",exp:"La Colatura es el líquido ámbar que resulta de que la sal se funde con la grasa del pescado durante la maduración. Es umami puro, potenciador natural de alimentos."},
+  {q:"¿Con qué se elaboran los panes de Salumeria RAGNI?",opts:["Levadura comercial","Masa madre natural sin aditivos","Mezcla de levaduras","Harina sin gluten"],ans:1,cat:"Panes",exp:"Los panes RAGNI se elaboran con masa madre natural, sin levadura añadida ni aditivos. Antiguas recetas europeas."},
+  {q:"¿Cuántos minutos tarda en cocinarse la Baguette de Tradición?",opts:["10 minutos","18 minutos","22 minutos","30 minutos"],ans:2,cat:"Panes",exp:"La Baguette de Tradición tarda 22 minutos. El Baguetín tarda 18 minutos. La baguette rinde para 3-4 personas."},
+  {q:"¿Cuál es la diferencia entre el Membrillo Rubio y el Rojo Profecia?",opts:["Son iguales","El rubio es más artesanal, más suave y dulce; el rojo es más ácido","El rojo es el artesanal","Son de distintas marcas"],ans:1,cat:"Dulces",exp:"El Rubio es el color original del membrillo, proceso artesanal, más suave y dulce. El Rojo tiene pigmentos añadidos, es más ácido y elaboración más industrial."},
+];
+
+let quizIndex=0, quizScore=0, quizAnswered=false, shuffledQuiz=[], currentEmployee=null;
+
+// ─── RANKING ──────────────────────────────────────────────────────────────────
+function getRanking(){ try{ return JSON.parse(localStorage.getItem('ragni_ranking')||'{}'); }catch(e){ return {}; } }
+function saveScore(name, score, total){
+  const r = getRanking();
+  if(!r[name]) r[name] = {best:0, attempts:0, lastScore:0, lastDate:''};
+  r[name].attempts++;
+  r[name].lastScore = score;
+  r[name].lastDate = new Date().toLocaleDateString('es-AR');
+  if(score > r[name].best) r[name].best = score;
+  try{ localStorage.setItem('ragni_ranking', JSON.stringify(r)); }catch(e){}
+}
+
+// ─── HELPERS ──────────────────────────────────────────────────────────────────
+function sc(cat){const m={'Patas y Sobres':'Patas','Fiambres':'Fiambres','Quesos':'Quesos','Cervezas':'Cervezas','Encurtidos':'Encurtidos','Panes':'Panes','Dulces':'Dulces','Fondue':'Fondue','Ventimiglia':'Ventimiglia','Granja':'Granja','Navideños':'Navideños'};return'stripe-'+(m[cat]||'Quesos');}
+function bc(cat){const m={'Patas y Sobres':'Patas','Fiambres':'Fiambres','Quesos':'Quesos','Cervezas':'Cervezas','Encurtidos':'Encurtidos','Panes':'Panes','Dulces':'Dulces','Fondue':'Fondue','Ventimiglia':'Ventimiglia','Granja':'Granja','Navideños':'Navideños'};return'cat-'+(m[cat]||'Quesos');}
+function shuffle(arr){return[...arr].sort(()=>Math.random()-.5);}
+
+// ─── STATS ────────────────────────────────────────────────────────────────────
+function initStats(){
+  const active = getActiveProducts();
+  const cats=new Set(active.map(p=>p.cat)).size;
+  const origins=new Set(active.map(p=>p.origin)).size;
+  document.getElementById('statsRow').innerHTML=[
+    {num:active.length,lbl:'Productos activos'},
+    {num:cats,lbl:'Categorías'},
+    {num:origins,lbl:'Orígenes'},
+    {num:QUIZ_QUESTIONS.length,lbl:'Preguntas quiz'},
+  ].map(i=>`<div class="stat-card"><div class="num">${i.num}</div><div class="lbl">${i.lbl}</div></div>`).join('');
+}
+
+// ─── CATALOG ──────────────────────────────────────────────────────────────────
+function renderProducts(){
+  const grid=document.getElementById('productGrid');
+  const noRes=document.getElementById('noResults');
+  const detail=document.getElementById('productDetail');
+  if(selectedProduct){
+    grid.style.display='none'; noRes.style.display='none'; detail.style.display='block';
+    const p=selectedProduct;
+    const active=isActive(p.id);
+    detail.innerHTML=`
+      <button class="back-btn" onclick="goBack()"><i class="ti ti-arrow-left"></i> Volver al catálogo</button>
+      <div class="detail-panel">
+        <div class="detail-stripe ${sc(p.cat)}"></div>
+        <div class="detail-inner">
+          <div class="detail-meta">
+            <span class="cat-badge ${bc(p.cat)}">${p.cat}</span>
+            ${p.origin?`<span class="origin-badge"><i class="ti ti-map-pin" style="font-size:11px;"></i>${p.origin}</span>`:''}
+            ${!active?'<span style="background:#fde8e6;color:#c0392b;font-size:12px;padding:3px 10px;border-radius:999px;font-family:sans-serif;font-weight:700;">● Inactivo</span>':''}
+          </div>
+          <h2>${p.name}</h2>
+          <p style="font-size:13px;color:var(--text3);font-family:sans-serif;margin-bottom:1.3rem;">${p.brand}</p>
+          <div class="detail-grid">
+            <div class="detail-section" style="margin:0;"><label>Descripción técnica</label><p>${p.desc}</p></div>
+            <div class="detail-section" style="margin:0;"><label>Maridaje sugerido</label><p>${p.maridaje||'—'}</p></div>
+          </div>
+          ${p.speech?`<div class="detail-section"><label>Speech comercial — así lo presentamos al cliente</label><div class="speech-box"><p>"${p.speech}"</p></div></div>`:''}
+          ${p.tags&&p.tags.length?`<div class="detail-section" style="margin-bottom:0;"><label>Características clave</label><div class="tags-row">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>`:''}
+        </div>
+      </div>`;
+    return;
+  }
+  detail.style.display='none'; grid.style.display='grid';
+  const inactive=getInactive();
+  const filtered=ALL_PRODUCTS.filter(p=>{
+    const matchCat=currentCat==='all'||p.cat===currentCat;
+    const q=currentSearch.toLowerCase();
+    const matchSearch=!q||[p.name,p.brand,p.desc,p.origin||'',...(p.tags||[])].some(s=>s.toLowerCase().includes(q));
+    return matchCat&&matchSearch;
+  });
+  noRes.style.display=filtered.length===0?'block':'none';
+  grid.innerHTML=filtered.map(p=>{
+    const active=isActive(p.id);
+    return`<div class="product-card${active?'':' inactive'}" onclick="selectProduct('${p.id}')">
+      <div class="card-stripe ${sc(p.cat)}"></div>
+      ${!active?'<span class="inactive-badge">Inactivo</span>':''}
+      <div class="card-body">
+        <div class="card-top">
+          <span class="cat-badge ${bc(p.cat)}">${p.cat}</span>
+          <span class="card-origin"><i class="ti ti-map-pin" style="font-size:10px;"></i>${p.origin||''}</span>
+        </div>
+        <div class="card-name">${p.name}</div>
+        <div class="card-brand">${p.brand}</div>
+        <div class="card-desc">${p.desc}</div>
+        <div class="card-footer"><span></span><span class="card-cta">Ver detalle <i class="ti ti-arrow-right" style="font-size:12px;"></i></span></div>
+      </div>
+    </div>`;}).join('');
+}
+
+function selectProduct(id){ selectedProduct=ALL_PRODUCTS.find(p=>p.id===id); renderProducts(); window.scrollTo(0,0); }
+function goBack(){ selectedProduct=null; renderProducts(); }
+function filterProducts(){ currentSearch=document.getElementById('searchInput').value; selectedProduct=null; renderProducts(); }
+function filterCat(cat,el){ currentCat=cat; selectedProduct=null; document.querySelectorAll('.cat-tab').forEach(t=>t.classList.remove('active')); if(el)el.classList.add('active'); renderProducts(); }
+
+// ─── VIEWS ────────────────────────────────────────────────────────────────────
+function switchView(view,el){
+  currentView=view;
+  ['catalogo','quiz','ranking','chat','admin'].forEach(v=>{
+    document.getElementById('view'+v.charAt(0).toUpperCase()+v.slice(1)).style.display=v===view?'block':'none';
+  });
+  document.querySelectorAll('.main-tabs .tab').forEach((t,i)=>t.classList.toggle('active',['catalogo','quiz','ranking','chat','admin'][i]===view));
+  if(view==='quiz') renderQuizStart();
+  if(view==='ranking') renderRanking();
+  if(view==='admin') renderAdmin();
+  if(view==='chat') renderChat();
+}
+
+// ─── QUIZ ─────────────────────────────────────────────────────────────────────
+function renderQuizStart(){
+  if(currentEmployee){ startQuiz(); return; }
+  document.getElementById('viewQuiz').innerHTML=`
+    <div class="name-picker">
+      <h3>¿Quién va a hacer el quiz?</h3>
+      <p>Elegí tu nombre para registrar tu puntaje en el ranking</p>
+      <div class="name-grid">${EMPLOYEES.map(n=>`<button class="name-btn" onclick="selectEmployee('${n}')">${n}</button>`).join('')}</div>
+    </div>`;
+}
+
+function selectEmployee(name){
+  currentEmployee=name;
+  startQuiz();
+}
+
+function startQuiz(){
+  shuffledQuiz=shuffle(QUIZ_QUESTIONS);
+  quizIndex=0; quizScore=0; quizAnswered=false;
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion(){
+  const container=document.getElementById('viewQuiz');
+  if(quizIndex>=shuffledQuiz.length){
+    saveScore(currentEmployee, quizScore, shuffledQuiz.length);
+    const pct=Math.round(quizScore/shuffledQuiz.length*100);
+    const emoji=pct>=85?'🏆':pct>=65?'📚':'💪';
+    const msg=pct>=85?'¡Excelente! Sos un experto de Salumeria RAGNI':pct>=65?'Muy bien, seguí repasando el catálogo':'Repasá el catálogo y volvé a intentarlo';
+    container.innerHTML=`<div class="quiz-section"><div class="score-display">
+      <div style="font-size:12px;font-family:sans-serif;color:var(--text3);margin-bottom:12px;">Resultado de <strong>${currentEmployee}</strong></div>
+      <div style="font-size:48px;margin-bottom:8px;">${emoji}</div>
+      <div class="big-num">${quizScore}<span style="font-size:28px;color:var(--text3)">/${shuffledQuiz.length}</span></div>
+      <div class="score-sub">${msg}</div>
+      <div style="font-size:13px;font-family:sans-serif;color:var(--text3);margin-bottom:1.5rem;">${pct}% de respuestas correctas</div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn" onclick="startQuiz()"><i class="ti ti-refresh"></i> Volver a intentar</button>
+        <button class="btn" onclick="currentEmployee=null;renderQuizStart()"><i class="ti ti-user"></i> Cambiar empleado</button>
+        <button class="btn" onclick="switchView('ranking',null)"><i class="ti ti-trophy"></i> Ver ranking</button>
+      </div>
+    </div></div>`;
+    return;
+  }
+  const q=shuffledQuiz[quizIndex];
+  const pct=Math.round((quizIndex/shuffledQuiz.length)*100);
+  document.getElementById('viewQuiz').innerHTML=`
+    <div class="quiz-section">
+      <div class="quiz-header">
+        <span class="quiz-counter">${currentEmployee} · Pregunta ${quizIndex+1} de ${shuffledQuiz.length}</span>
+        <span class="quiz-score-badge">${quizScore} correctas</span>
+      </div>
+      <div class="quiz-progress"><div class="quiz-progress-bar" style="width:${pct}%"></div></div>
+      <span class="quiz-cat-badge ${bc(q.cat)}">${q.cat}</span>
+      <div class="quiz-q">${q.q}</div>
+      <div class="quiz-options">${q.opts.map((o,i)=>`<button class="quiz-opt" id="opt${i}" onclick="answerQuiz(${i})">${o}</button>`).join('')}</div>
+      <div id="quizFeedback"></div>
+    </div>`;
+}
+
+function answerQuiz(idx){
+  if(quizAnswered)return; quizAnswered=true;
+  const q=shuffledQuiz[quizIndex];
+  document.querySelectorAll('.quiz-opt').forEach(b=>b.disabled=true);
+  document.getElementById('opt'+q.ans).classList.add('correct');
+  if(idx!==q.ans) document.getElementById('opt'+idx).classList.add('wrong');
+  else quizScore++;
+  document.getElementById('quizFeedback').innerHTML=`
+    <div class="quiz-feedback ${idx===q.ans?'ok':'fail'}">${idx===q.ans?'✓ ¡Correcto! ':'✗ Incorrecto. '}${q.exp}</div>
+    <button class="btn" style="margin-top:12px;" onclick="nextQuiz()">Siguiente →</button>`;
+}
+
+function nextQuiz(){ quizIndex++; quizAnswered=false; renderQuizQuestion(); }
+
+// ─── RANKING ──────────────────────────────────────────────────────────────────
+function renderRanking(){
+  const r=getRanking();
+  const total=QUIZ_QUESTIONS.length;
+  // Build rows for all employees, even those who haven't played yet
+  const rows=EMPLOYEES.map(name=>{
+    const d=r[name]||{best:0,attempts:0,lastScore:0,lastDate:'—'};
+    return{name,best:d.best,attempts:d.attempts,lastDate:d.lastDate,pct:Math.round(d.best/total*100)};
+  }).sort((a,b)=>b.best-a.best||a.name.localeCompare(b.name));
+
+  const medals=['🥇','🥈','🥉'];
+  document.getElementById('viewRanking').innerHTML=`
+    <div class="ranking-section">
+      <div class="ranking-header"><i class="ti ti-trophy" style="color:#f39c12;"></i> Ranking de empleados — Mejor puntaje</div>
+      <table class="ranking-table">
+        <thead><tr>
+          <th>#</th><th>Empleado</th><th>Mejor puntaje</th><th>Intentos</th><th>Último intento</th>
+        </tr></thead>
+        <tbody>${rows.map((row,i)=>`
+          <tr>
+            <td style="font-size:18px;">${medals[i]||i+1}</td>
+            <td style="font-weight:${i<3?'600':'normal'};font-size:14px;">${row.name}</td>
+            <td>
+              <span style="font-family:sans-serif;font-size:14px;color:var(--accent);font-weight:700;">${row.best}/${total}</span>
+              <span class="rank-bar-wrap"><span class="rank-bar" style="width:${row.pct}%"></span></span>
+              <span style="font-size:12px;font-family:sans-serif;color:var(--text3);margin-left:4px;">${row.pct}%</span>
+            </td>
+            <td style="font-family:sans-serif;font-size:13px;color:var(--text2);">${row.attempts>0?row.attempts:'—'}</td>
+            <td style="font-family:sans-serif;font-size:13px;color:var(--text3);">${row.lastDate}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+      <div style="padding:1rem 1.25rem;border-top:1px solid var(--border);display:flex;justify-content:flex-end;">
+        <button class="btn" onclick="if(confirm('¿Seguro que querés borrar todos los puntajes?')){localStorage.removeItem('ragni_ranking');renderRanking();}"><i class="ti ti-trash" style="color:#e74c3c;"></i> Resetear ranking</button>
+      </div>
+    </div>`;
+}
+
+// ─── ADMIN ────────────────────────────────────────────────────────────────────
+function renderAdmin(){
+  const cats=[...new Set(ALL_PRODUCTS.map(p=>p.cat))];
+  let html=`<div class="admin-section">
+    <div style="margin-bottom:1.25rem;">
+      <div style="font-size:16px;margin-bottom:4px;">Gestión de productos</div>
+      <p style="font-family:sans-serif;font-size:13px;color:var(--text2);">Activá o desactivá productos. Los inactivos siguen visibles en el catálogo pero aparecen atenuados y marcados como "Inactivo".</p>
+    </div>`;
+  cats.forEach(cat=>{
+    const prods=ALL_PRODUCTS.filter(p=>p.cat===cat);
+    html+=`<div style="margin-bottom:1.5rem;">
+      <div style="font-size:12px;font-family:sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:8px;display:flex;align-items:center;gap:8px;">
+        <span class="cat-badge ${bc(cat)}">${cat}</span>
+        <span>${prods.filter(p=>isActive(p.id)).length}/${prods.length} activos</span>
+      </div>
+      <div class="admin-grid">`;
+    prods.forEach(p=>{
+      const active=isActive(p.id);
+      html+=`<div class="admin-item${active?'':' off'}">
+        <span style="font-size:13px;font-family:sans-serif;flex:1;">${p.name}</span>
+        <label class="toggle">
+          <input type="checkbox" ${active?'checked':''} onchange="toggleProduct('${p.id}',this.checked)">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>`;
+    });
+    html+=`</div></div>`;
+  });
+  html+=`</div>`;
+  document.getElementById('viewAdmin').innerHTML=html;
+}
+
+function toggleProduct(id, active){
+  const inactive=getInactive();
+  const newInactive=active?inactive.filter(x=>x!==id):[...inactive,id];
+  setInactive(newInactive);
+  initStats();
+  // re-render admin to update counts
+  renderAdmin();
+}
+
+// ─── CHAT ─────────────────────────────────────────────────────────────────────
+const CHAT_SYSTEM = `Sos un experto vendedor y capacitador de Salumeria RAGNI, una prestigiosa salumería argentina especializada en productos gourmet importados y artesanales. Tu rol es ayudar a capacitar empleados.
+
+CATÁLOGO: Patas ibéricas (5J, Joselito, Negra, Serrano, Hispano, Bayona), sobres Joselito y 5J, fiambres (Prosciutto Parma DOP, San Daniele DOP, Mortadella Levoni, Guanciale, Nduja calabresa, Salames Grion de Colonia Caroya, Chorizo Rioja/Pamplona/Cular/Sarta, Fuet, Panceta, Paté champagne, Vursht Kosher, Leber natural/ahumado/trufado), quesos (Burrata, Parmigiano Reggiano DOP, Grana Padano DOP, Brie artesanal, Gruyere, Gorgonzola italiana, Trenza mozzarella RAGNI, Taleggio, Fol Epi francés, Pecorino Romano, Roquefort, Rulo de cabra, Emmental, Manchego Aretxaga), quesos Ventimiglia patagónicos (Patagonzola 70% jersey+30% oveja, Cuatro Esquinas 12+ meses, Blue Couly estilo Stilton, Saint Maureen estilo francés, Cendre del Valle Morbier, Rumel, Toscano, Sangre Azul, Azul 3 Leches, Doquin Blue, Gascony de cabra), cervezas (Erdinger Dunkel y Trigo, Paulaner Oktoberfest/Hell/Trigo, Trooper Iron Maiden, Tennents IPA, Itala Pilsen, Peroni, Boris ACDC), encurtidos (Anchoas y Boquerones Hernan Viva, Colatura de Anchoa umami, Melanzane Sott Olio receta calabresa, Aceite Trufa Urbani, Tomates secos, Aceitunas condimentadas kosher, Salmon ahumado, IKRA simil caviar), panes masa madre (Baguetín 18min, Baguette Tradición 22min), dulces (Membrillo Rubio y Rojo Profecia, Budin Panneforte), Fondue Grande y Chica, Granja Pasturas de Cazon (yogur Jersey A2 agroecologico), Navideños (Panettone Genovés, Milanés, Di Pasticceria importado).
+
+CONCEPTO 3 NIVELES: 1) Descripción técnica, 2) Speech comercial/historia, 3) Maridaje o uso sugerido.
+
+Respondé siempre en español rioplatense, de manera clara, práctica y entusiasta. Máximo 200 palabras por respuesta.`;
+
+let chatHistory=[], chatLoading=false;
+
+function renderChat(){
+  if(document.getElementById('chatMsgs')) return;
+  document.getElementById('viewChat').innerHTML=`
+    <div class="chat-wrap">
+      <div class="chat-top"><i class="ti ti-robot" style="color:var(--accent);"></i> Asistente RAGNI — Preguntame sobre cualquier producto</div>
+      <div class="chat-pills">
+        <span class="chat-pill" onclick="chatAsk('¿Cuál es la diferencia entre el Prosciutto di Parma y el San Daniele?')">Parma vs San Daniele</span>
+        <span class="chat-pill" onclick="chatAsk('¿Cómo aplico los 3 niveles al vender un producto?')">Los 3 niveles</span>
+        <span class="chat-pill" onclick="chatAsk('¿Cómo se sirve correctamente la Burrata?')">Servir Burrata</span>
+        <span class="chat-pill" onclick="chatAsk('¿Qué hace especiales a los quesos Ventimiglia?')">Quesos Ventimiglia</span>
+        <span class="chat-pill" onclick="chatAsk('¿Para qué se usa la Colatura de Anchoa?')">Colatura de Anchoa</span>
+        <span class="chat-pill" onclick="chatAsk('¿Cuál es la diferencia entre el Guanciale y la Panceta?')">Guanciale vs Panceta</span>
+        <span class="chat-pill" onclick="chatAsk('¿Qué cerveza recomendás para acompañar una tabla de fiambres?')">Cerveza con fiambres</span>
+        <span class="chat-pill" onclick="chatAsk('¿Cómo explico la Nduja a un cliente?')">Explicar Nduja</span>
+      </div>
+      <div class="chat-msgs" id="chatMsgs">
+        <div class="cmsg bot"><div class="cmsg-label">Asistente RAGNI</div><div class="cmsg-bubble">¡Hola! Soy tu asistente de capacitación. Preguntame sobre cualquier producto del catálogo: cómo presentarlo, con qué combinarlo, qué responderle a un cliente exigente, o cualquier duda. 🧀🥩</div></div>
+      </div>
+      <div class="chat-input-row">
+        <input type="text" id="chatInput" placeholder="Preguntá sobre cualquier producto..." onkeydown="if(event.key==='Enter')sendChat()"/>
+        <button onclick="sendChat()"><i class="ti ti-send"></i></button>
+      </div>
+    </div>`;
+}
+
+function chatAsk(text){
+  const el=document.getElementById('chatInput');
+  if(el){ el.value=text; sendChat(); }
+}
+
+async function sendChat(){
+  if(chatLoading) return;
+  const input=document.getElementById('chatInput');
+  const msg=(input.value||'').trim();
+  if(!msg) return;
+  input.value='';
+  const msgs=document.getElementById('chatMsgs');
+  msgs.innerHTML+=`<div class="cmsg user"><div class="cmsg-label">Vos</div><div class="cmsg-bubble">${msg.replace(/</g,'&lt;')}</div></div>`;
+  const lid='l'+Date.now();
+  msgs.innerHTML+=`<div class="cmsg bot" id="${lid}"><div class="cmsg-label">Asistente RAGNI</div><div class="cmsg-bubble typing"><span></span><span></span><span></span></div></div>`;
+  msgs.scrollTop=msgs.scrollHeight;
+  chatLoading=true;
+  chatHistory.push({role:'user',content:msg});
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'x-api-key':'TU_API_KEY_AQUI',
+        'anthropic-version':'2023-06-01',
+        'anthropic-dangerous-direct-browser-access':'true'
+      },
+      body:JSON.stringify({model:'claude-haiku-4-5-20251001',max_tokens:500,system:CHAT_SYSTEM,messages:chatHistory})
+    });
+    if(!res.ok){ throw new Error('HTTP '+res.status); }
+    const data=await res.json();
+    const reply=data.content&&data.content[0]?data.content[0].text:'Hubo un problema, intentá de nuevo.';
+    chatHistory.push({role:'assistant',content:reply});
+    const el=document.getElementById(lid);
+    if(el) el.querySelector('.cmsg-bubble').innerHTML=reply.replace(/\n/g,'<br>');
+  }catch(e){
+    const el=document.getElementById(lid);
+    if(el) el.querySelector('.cmsg-bubble').textContent='Error: '+e.message+'. Revisá la consola del navegador (F12) para más detalles.';
+  }
+  chatLoading=false;
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+initStats();
+renderProducts();
+</script>
+</body>
+</html>
